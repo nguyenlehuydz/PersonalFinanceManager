@@ -13,7 +13,7 @@ private:
     bool isValidDate(int y, int m, int d) const;
 
 public:
-    Date(); // Auto get the current system date
+    Date();
     Date(int y,int m,int d);
 
     bool setDate(int y,int m,int d);
