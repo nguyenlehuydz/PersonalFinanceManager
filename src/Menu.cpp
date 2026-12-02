@@ -514,15 +514,6 @@ static void readTransactionInputLine(const std::string& line,
     }
 }
 
-
-
-
-
-
-
-
-
-
 static std::string clipText(const std::string& text, size_t maxLen) {
     if (text.size() <= maxLen) return text;
     if (maxLen <= 2) return text.substr(0, maxLen);
@@ -781,11 +772,6 @@ static bool readRecurringInputLine(std::string& sourceId,
     }
     return true;
 }
-
-
-
-
-
 
 void Menu::showHeaderStatistics() const {
     std::cout << Color::CYAN << Color::BOLD;
