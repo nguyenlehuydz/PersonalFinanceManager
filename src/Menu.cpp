@@ -261,29 +261,6 @@ void readWalletLine(const std::string& line, std::string& id, std::string& name,
     return;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 void Menu::showIncomeTransaction() const {
     std::cout << Color::BOLD << "  INCOME TRANSACTION:\n" << Color::RESET;
     if (financeManager.Income.size() == 0) {
