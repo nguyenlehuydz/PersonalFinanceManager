@@ -1,6 +1,6 @@
 #ifndef StorageManager_h
 #define StorageManager_h
-
+                     
 #include <string>
 #include <fstream>
 #include "DynamicArray.h"
