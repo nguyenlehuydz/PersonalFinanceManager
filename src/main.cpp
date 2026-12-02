@@ -1,6 +1,6 @@
 #include <iostream>
 #include "../include/FinanceManager.h"
-#include "../include/menu.h"
+#include "../include/Menu.h"
 
 int main() {
     std::cout << "Starting Personal Finance Manager..." << '\n';
