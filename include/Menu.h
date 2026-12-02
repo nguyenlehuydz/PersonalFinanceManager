@@ -4,7 +4,6 @@
 class Menu{
 public:
     void run();
-
 private:
     FinanceManager financeManager;
     void showAvailableYears() const;
@@ -42,5 +41,4 @@ private:
     void runStatisticsManager();
     void handleChoiceStatistics(int &choiceStatistics, bool &isRunningStatistics);
 };
-
 #endif
