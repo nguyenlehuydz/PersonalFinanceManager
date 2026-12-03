@@ -1,11 +1,13 @@
 #ifndef MENU_H
 #define MENU_H
+#include "../include/FinanceManager.h"
 
 class Menu{
 public:
     void run();
+    explicit Menu(FinanceManager& manager);
 private:
-    FinanceManager financeManager;
+    FinanceManager &financeManager;
     void showAvailableYears() const;
     
     char txViewMode{'I'};
