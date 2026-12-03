@@ -44,7 +44,7 @@ void Menu::showDashboard()const {
     showWallet();
     std::cout << "  --------------------------------------------------\n";
     std::cout << Color::YELLOW << "  NAVIGATION MENU:\n" << Color::RESET;
-    std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " Wallet Management\n";
+    std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " Master Data Management\n";
     std::cout << "  " << Color::GREEN << "[2]" << Color::RESET << " Transaction\n";
     std::cout << "  " << Color::GREEN << "[3]" << Color::RESET << " Recurring Transactions\n";
     std::cout << "  " << Color::GREEN << "[4]" << Color::RESET << " Statistics And Reporting\n";
@@ -57,28 +57,30 @@ void Menu::showDashboard()const {
 void Menu::handleChoice(int &choice, bool& isRunning) {
     std::cout << "\n";
     switch (choice) {
-        case 1:
-            std::cout << Color::MAGENTA << "  [INFO] Opening Wallet Management..." << Color::RESET << "\n";
-            runWalletManager();
+        case 1:{
+            std::cout << Color::MAGENTA << "  [INFO] Opening Master Data Management..." << Color::RESET << "\n";
+            runMasterManagement();
             break;
+        }
         case 2:
-            std::cout << Color::MAGENTA << "  [INFO] Opening Transaction..." << Color::RESET << "\n";
+            {std::cout << Color::MAGENTA << "  [INFO] Opening Transaction..." << Color::RESET << "\n";
             runTransactionManager();
-            break;
+            break;}
         case 3:
-            std::cout << Color::MAGENTA << "  [INFO] Opening Recurring Transactions..." << Color::RESET << "\n";
+            {std::cout << Color::MAGENTA << "  [INFO] Opening Recurring Transactions..." << Color::RESET << "\n";
             runRecurringManager();
-            break;
+            break;}
         case 4:
-            std::cout << Color::MAGENTA << "  [INFO] Opening Statistics..." << Color::RESET << "\n";
+            {std::cout << Color::MAGENTA << "  [INFO] Opening Statistics..." << Color::RESET << "\n";
             runStatisticsManager();
-            break;
+            break;}
         case 0:
-            std::cout << Color::GREEN << "  Thank you for using the application. Goodbye!" << Color::RESET << "\n";
-            isRunning = false;
+            {std::cout << Color::GREEN << "  Thank you for using the application. Goodbye!" << Color::RESET << "\n";
+            isRunning = false;}
             break;
         default:
-            std::cout << Color::RED << "  [ERROR] Invalid choice! Please select a number from 0 to 4." << Color::RESET << "\n";
+            {std::cout << Color::RED << "  [ERROR] Invalid choice! Please select a number from 0 to 4." << Color::RESET << "\n";
+            break;}
     }
     return;
 }

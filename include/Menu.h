@@ -16,6 +16,20 @@ private:
     void showDashboard()const;
     void handleChoice(int &choice, bool &isRunning);
     
+    void showIncomeSource()const;
+    void showIncomeSourceDashboard()const;
+    void handleChoiceIncomeSource(int &choiceIncomeSource, bool &isRunningIncomeSource);
+    void runIncomeSourceManager();
+
+    void showExpenseCategory()const;
+    void showExpenseCategoryDashboard()const;
+    void handleChoiceExpenseCategory(int &choiceExpenseCategory, bool &isRunningExpenseCategory);
+    void runExpenseCategoryManager();
+
+    void showMasterManagementDashboard()const;
+    void handleChoiceMasterManagement(int &choiceMaster, bool &isRunningMaster);
+    void runMasterManagement();
+
     void showWallet()const;
     void showWalletVer2()const;
     void runWalletManager();
@@ -44,6 +58,8 @@ private:
     void handleChoiceStatistics(int &choiceStatistics, bool &isRunningStatistics);
 
 };
+static std::string formatMoney(long long amount);
+static std::string clipText(const std::string& text, size_t maxLen);
 
 #endif
 
