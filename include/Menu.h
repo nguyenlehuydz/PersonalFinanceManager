@@ -44,4 +44,7 @@ private:
     void handleChoiceStatistics(int &choiceStatistics, bool &isRunningStatistics);
 
 };
+
 #endif
+
+
