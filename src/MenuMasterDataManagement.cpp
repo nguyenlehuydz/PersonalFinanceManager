@@ -56,6 +56,10 @@ void Menu::handleChoiceIncomeSource(int &choiceIncomeSource, bool &isRunningInco
             std::string line,name,id;
             std::getline(std::cin, line);
             readLine(line,id,name);
+            if (id.empty() || name.empty()) {
+                std::cout << Color::RED << " [ERROR] ID and new name cannot be empty!\n" << Color::RESET;
+                break;
+            }
             if(financeManager.addIncomeSource(id,name))std::cout << Color::MAGENTA << " SAVED!!! " << Color::RESET << "\n";
             else std::cout << Color::MAGENTA << "  [ERROR]Can not save!!! " << Color::RESET << "\n";
             break;
@@ -66,6 +70,10 @@ void Menu::handleChoiceIncomeSource(int &choiceIncomeSource, bool &isRunningInco
             std::string line,name,id;
             std::getline(std::cin, line);
             readLine(line,id,name);
+            if (id.empty() || name.empty()) {
+                std::cout << Color::RED << " [ERROR] ID and new name cannot be empty!\n" << Color::RESET;
+                break;
+            }
             if(financeManager.editIncomeSource(id,name))std::cout << Color::MAGENTA << " SAVED!!! " << Color::RESET << "\n";
             else std::cout << Color::MAGENTA << " [ERROR]Id was not found!!!" << Color::RESET << "\n";
             break;
@@ -177,6 +185,10 @@ void Menu::handleChoiceExpenseCategory(int &choiceExpenseCategory, bool &isRunni
             std::string line,name,id;
             std::getline(std::cin, line);
             readLine(line,id,name);
+            if (id.empty() || name.empty()) {
+                std::cout << Color::RED << " [ERROR] ID and new name cannot be empty!\n" << Color::RESET;
+                break;
+            }
             if(financeManager.addExpenseCategory(id,name))std::cout << Color::MAGENTA << " SAVED!!! " << Color::RESET << "\n";
             else std::cout << Color::MAGENTA << "  [ERROR]Can not save!!! " << Color::RESET << "\n";
             break;
@@ -187,6 +199,10 @@ void Menu::handleChoiceExpenseCategory(int &choiceExpenseCategory, bool &isRunni
             std::string line,name,id;
             std::getline(std::cin,line);
             readLine(line,id,name);
+            if (id.empty() || name.empty()) {
+                std::cout << Color::RED << " [ERROR] ID and new name cannot be empty!\n" << Color::RESET;
+                break;
+            }
             if(financeManager.editExpenseCategory(id,name))std::cout << Color::MAGENTA << " SAVED!!! " << Color::RESET << "\n";
             else std::cout << Color::MAGENTA << " [ERROR]Id was not found!!!" << Color::RESET << "\n";
             break;

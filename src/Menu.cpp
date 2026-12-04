@@ -102,7 +102,6 @@ void Menu::run() {
     int choice{};
     while (isRunning) {
         clearScreen();
-        showHeader();
         showDashboard();
         if (!(std::cin >> choice)) {
             std::cout << "\n  " << Color::RED << "[ERROR] Please enter a valid integer!" << Color::RESET << "\n";
@@ -157,7 +156,7 @@ void Menu::showWalletVer2() const {
                 << std::left  << std::setw(6)  << "STT"
                 << std::left  << std::setw(10) << "ID"
                 << std::left  << std::setw(22) << "Wallet Name"
-                << std::right << std::setw(18) << "Balance"
+                << std::right << std::setw(18) << "Initial Balance"
                 << "\n";
         std::cout << "  ----------------------------------------------------------\n";
 
@@ -428,10 +427,13 @@ void Menu::handleChoiceTransaction(int &choiceTransactionManager, bool& isRunnin
             std::cin >> type;
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             type = static_cast<char>(std::toupper(static_cast<unsigned char>(type)));
-
+            if (type != 'I' && type != 'E') {
+                std::cout << Color::RED << " [ERROR] Invalid transaction type!\n" << Color::RESET;
+                break;
+            }
             std::cout << Color::MAGENTA
                       << "  [INFO] Enter: <date> <sourceId> <walletId> <amount> | <description>\n"
-                      << "  [INFO] Example: 2026-12-03 S02 W01 55000 | Breakfast\n"
+                      << "  [INFO] Example: 2026-12-03 S2 W1 55000 | Breakfast\n"
                       << Color::RESET << "  ";
 
             std::string line, date, sourceId, walletId, description;
@@ -439,6 +441,12 @@ void Menu::handleChoiceTransaction(int &choiceTransactionManager, bool& isRunnin
             std::getline(std::cin, line);
             readTransactionInputLine(line, date, sourceId, walletId, amount, description);
             Date tmp = Date::fromString(date);
+
+            if (tmp.toString() != date || amount <= 0) {
+                std::cout << Color::RED << " [ERROR] Invalid date (YYYY-MM-DD) or amount!\n" << Color::RESET;
+                break;
+            }
+
             bool ok = false;
             if (type == 'I') {
                 if(financeManager.findWallet(walletId)==nullptr||financeManager.findIncomeSource(sourceId)==nullptr){
@@ -510,14 +518,18 @@ static void readTransactionInputLine(const std::string& line,
 
     std::istringstream iss(mainPart);
     std::string amtStr;
-    iss >> date >> sourceId >> walletId >> amtStr;
-    if (!amtStr.empty()) {
+    if (!(iss >> date >> sourceId >> walletId >> amtStr)) {
+        return;
+    }
+    try {
         amount = std::stoll(amtStr);
+    } catch (...) {
+        amount = 0;
     }
     return;
 }
 
-std::string clipText(const std::string& text, size_t maxLen) {
+std::string Menu::clipText(const std::string& text, size_t maxLen) {
     if (text.size() <= maxLen) return text;
     if (maxLen <= 2) return text.substr(0, maxLen);
     return text.substr(0, maxLen - 2) + "..";
@@ -619,7 +631,7 @@ void Menu::handleChoiceRecurring(int &choiceRecurring, bool& isRunningRecurring)
 
             std::cout << Color::MAGENTA
                       << "  [INFO] Enter: <sourceId> <walletId> <amount> <dayOfMonth> <startDate> <endDate or -> <description>\n"
-                      << "  [INFO] Example (with end date): C1 W1 W01 3000000 5 2026-01-01 2026-12-31 Rent\n"
+                      << "  [INFO] Example (with end date): C1 W1 3000000 5 2026-01-01 2026-12-31 Rent\n"
                       << "  [INFO] Example (no end date)  : S1 W2 15000000 15 2026-06-01 - Monthly salary\n"
                       << Color::RESET << "  ";
 
@@ -632,6 +644,13 @@ void Menu::handleChoiceRecurring(int &choiceRecurring, bool& isRunningRecurring)
             if (!readRecurringInputLine(sourceId, walletId, amount, dayOfMonth, startDate, hasEndDate, endDate, description)) {
                 std::cout << Color::RED << "  [ERROR] Invalid input format!\n" << Color::RESET;
                 break;
+            }
+
+            if  (financeManager.findWallet(walletId) == nullptr ||
+                (rType == RecurringType::INCOME && financeManager.findIncomeSource(sourceId) == nullptr) ||
+                (rType == RecurringType::EXPENSE && financeManager.findExpenseCategory(sourceId) == nullptr)) {
+                    std::cout << Color::RED << " [ERROR] Wallet ID or Source/Category ID not found!\n" << Color::RESET;
+                    break;
             }
 
             if (financeManager.addRecurringTransaction(rType, sourceId, amount, walletId, description, startDate, hasEndDate, endDate, dayOfMonth)) {
@@ -1054,7 +1073,7 @@ static void inputYearsUntilStop(DynamicArray<int>& years) {
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 }
 
-std::string formatMoney(long long amount) {
+std::string Menu::formatMoney(long long amount) {
     bool neg = amount < 0;
     unsigned long long val = neg ? static_cast<unsigned long long>(-(amount + 1)) + 1ULL
                                  : static_cast<unsigned long long>(amount);
