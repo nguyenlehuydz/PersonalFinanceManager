@@ -5,6 +5,7 @@
 #include <iomanip>
 #include <algorithm>
 #include <string>
+#include <sstream>
 
 Menu::Menu(FinanceManager& manager) : financeManager(manager) {}
 
@@ -163,15 +164,6 @@ void Menu::showWalletVer2() const {
     return;
 }
 
-void Menu::showHeaderWallet() const {
-    std::cout << Color::CYAN << Color::BOLD;
-    std::cout << "  ============================================================================\n";
-    std::cout << "  |                            WALLET MANAGEMENT                              |\n";
-    std::cout << "  ============================================================================\n";
-    std::cout << Color::RESET;
-    return;
-}
-
 void Menu::runWalletManager() {
     bool isRunningWalletManager = true;
     int choiceWalletManager{};
@@ -197,7 +189,7 @@ void Menu::runWalletManager() {
 }
 
 void Menu::showWalletDashboard()const {
-    showHeaderWallet();
+    showHeader();
     showWalletVer2();
     std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " Add Wallet\n";
     std::cout << "  " << Color::GREEN << "[2]" << Color::RESET << " Edit Wallet\n";
@@ -337,17 +329,8 @@ void Menu::showExpenseTransaction() const {
     return;
 }
 
-void Menu::showHeaderTransaction() const {
-    std::cout << Color::CYAN << Color::BOLD;
-    std::cout << "  ============================================================================\n";
-    std::cout << "  |                                TRANSACTION                                |\n";
-    std::cout << "  ============================================================================\n";
-    std::cout << Color::RESET;
-    return;
-}
-
 void Menu::showTransactionDashboard()const {
-    showHeaderTransaction();
+    showHeader();
     if (txViewMode == 'I') {
         showIncomeTransaction();
     } else if (txViewMode == 'E') {
@@ -468,8 +451,10 @@ void Menu::handleChoiceTransaction(int &choiceTransactionManager, bool& isRunnin
             std::cout << Color::GREEN << "  Return to Dashboard now!!!" << Color::RESET << "\n";
             isRunningTransactionManager = false;
             break;
-        default:
+        default:{
             std::cout << Color::RED << "  [ERROR] Invalid choice! Please select a number from 0 to 3." << Color::RESET << "\n";
+            break;
+        }
     }
     return;
 }
@@ -553,17 +538,8 @@ void Menu::showRecurringTransaction() const {
     return;
 }
 
-void Menu::showHeaderRecurring() const {
-    std::cout << Color::CYAN << Color::BOLD;
-    std::cout << "  ============================================================================\n";
-    std::cout << "  |                           RECURRING TRANSACTION                           |\n";
-    std::cout << "  ============================================================================\n";
-    std::cout << Color::RESET;
-    return;
-}
-
 void Menu::showRecurringDashboard() const {
-    showHeaderRecurring();
+    showHeader();
     showRecurringTransaction();
     std::cout << "  --------------------------------------------------\n";
     std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " Add Recurring Transaction\n";
@@ -647,12 +623,15 @@ void Menu::handleChoiceRecurring(int &choiceRecurring, bool& isRunningRecurring)
             }
             break;
         }
-        case 0:
+        case 0:{
             std::cout << Color::GREEN << "  Return to Dashboard now!!!" << Color::RESET << "\n";
             isRunningRecurring = false;
             break;
-        default:
+        }
+        default:{
             std::cout << Color::RED << "  [ERROR] Invalid choice! Please select a number from 0 to 2." << Color::RESET << "\n";
+            break;
+        }
     }
     return;
 }
@@ -727,17 +706,8 @@ static bool readRecurringInputLine(std::string& sourceId,
     return true;
 }
 
-void Menu::showHeaderStatistics() const {
-    std::cout << Color::CYAN << Color::BOLD;
-    std::cout << "  ============================================================================\n";
-    std::cout << "  |                        STATISTICS AND REPORTING                           |\n";
-    std::cout << "  ============================================================================\n";
-    std::cout << Color::RESET;
-    return;
-}
-
 void Menu::showStatisticsDashboard() const {
-    showHeaderStatistics();
+    showHeader();
     std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " Time-based Statistics (From Date A to Date B)\n";
     std::cout << "  " << Color::GREEN << "[2]" << Color::RESET << " Time & Wallet-based Statistics\n";
     std::cout << "  " << Color::GREEN << "[3]" << Color::RESET << " Annual Income/Expense Overview\n";
