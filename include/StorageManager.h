@@ -10,7 +10,7 @@
 #include "Income.h"
 #include "Expense.h"
 #include "RecurringTransaction.h"
-
+    
 class StorageManager{
 private:
     static std::string escXml(const std::string& s);
