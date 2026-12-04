@@ -1,6 +1,7 @@
 #ifndef MENU_H
 #define MENU_H
 #include "../include/FinanceManager.h"
+#include<string>
 
 namespace Color {
     const std::string RESET = "\033[0m";
@@ -60,12 +61,14 @@ private:
     void runRecurringManager();
     void handleChoiceRecurring(int &choiceRecurring, bool &isRunningRecurring);
 
-    void showStatistics() const;
     void showStatisticsDashboard() const;
     void runStatisticsManager();
     void handleChoiceStatistics(int &choiceStatistics, bool &isRunningStatistics);
 
 };
+
+
+
 #endif
 
 

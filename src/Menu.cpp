@@ -7,7 +7,7 @@
 #include <string>
 #include <sstream>
 #include <stdexcept>
-
+#include <cctype>
 
 static void inputYearsUntilStop(DynamicArray<int>& years);
 static bool readSingleDate(Date& outDate);
@@ -51,7 +51,7 @@ void Menu::showHeader() const {
 void Menu::showDashboard()const {
     showHeader();
     long long totalBalance = financeManager.getTotalBalance();
-    std::cout << Color::BOLD << "  TOTAL BALANCE: " << totalBalance << " VND\n" << Color::RESET;
+    std::cout << Color::BOLD << "  TOTAL BALANCE: " << formatMoney(totalBalance) << " VND\n" << Color::RESET;
     std::cout << "  --------------------------------------------------\n";
     showWallet();
     std::cout << "  --------------------------------------------------\n";
@@ -229,7 +229,7 @@ void Menu::handleChoiceWallet(int &choiceWalletManager, bool &isRunningWalletMan
             std::cout << Color::MAGENTA << "  [INFO] Pls enter your wallet's id, name and balance respectively: " << Color::RESET << "\n";
             std::string line,name,id;
             long long balance;
-            std::getline(cin,line);
+            std::getline(std::cin,line);
             readWalletLine(line,id,name,balance);
             if(financeManager.editWallet(id,name,balance))std::cout << Color::MAGENTA << " SAVED!!! " << Color::RESET << "\n";
             else std::cout << Color::MAGENTA << " [ERROR]Id was not found!!!" << Color::RESET << "\n";
@@ -296,8 +296,9 @@ void Menu::showIncomeTransaction() const {
                   << std::left  << std::setw(6)  << "STT"
                   << std::left  << std::setw(12) << "Date"
                   << std::left  << std::setw(8)  << "ID"
+                  << std::left  << std::setw(16) << "Source Name"
                   << std::left  << std::setw(10) << "Wallet"
-                  << std::left  << std::setw(26) << "Description"
+                  << std::left  << std::setw(18) << "Description"
                   << std::right << std::setw(12) << "Amount"
                   << "\n";
         std::cout << "    ------------------------------------------\n";
@@ -306,9 +307,10 @@ void Menu::showIncomeTransaction() const {
             std::cout << "    "
                       << std::left  << std::setw(6)  << ("[" + std::to_string(i + 1) + "]")
                       << std::left  << std::setw(12) << clipText(t.getDate().toString(),12)
-                      << std::left  << std::setw(8)  << clipText(t.getSourceId(),8)
+                      << std::left  << std::setw(8)  << clipText(t.getId(),8)
+                      << std::left  << std::setw(16)  << clipText(financeManager.getIncomeSourceName(t.getSourceId()),16)
                       << std::left  << std::setw(10)  << clipText(financeManager.getWalletName(t.getWalletId()),10)
-                      << std::left  << std::setw(26) << clipText(t.getDescription(),26)
+                      << std::left  << std::setw(18) << clipText(t.getDescription(),18)
                       << std::right << std::setw(12) << clipText(formatMoney(t.getAmount()),12)
                       << "\n";
         }
@@ -327,8 +329,9 @@ void Menu::showExpenseTransaction() const {
                   << std::left  << std::setw(6)  << "STT"
                   << std::left  << std::setw(12) << "Date"
                   << std::left  << std::setw(8)  << "ID"
+                  << std::left  << std::setw(16) << "Category Name"
                   << std::left  << std::setw(10) << "Wallet"
-                  << std::left  << std::setw(26) << "Description"
+                  << std::left  << std::setw(18) << "Description"
                   << std::right << std::setw(12) << "Amount"
                   << "\n";
         std::cout << "    ------------------------------------------\n";
@@ -337,9 +340,10 @@ void Menu::showExpenseTransaction() const {
             std::cout << "    "
                       << std::left  << std::setw(6)  << ("[" + std::to_string(i + 1) + "]")
                       << std::left  << std::setw(12) << clipText(t.getDate().toString(),12)
-                      << std::left  << std::setw(8)  << clipText(t.getCategoryId(),8)
+                      << std::left  << std::setw(8)  << clipText(t.getId(),8)
+                      << std::left  << std::setw(16)  << clipText(financeManager.getExpenseCategoryName(t.getCategoryId()),16)
                       << std::left  << std::setw(10)  << clipText(financeManager.getWalletName(t.getWalletId()),10)
-                      << std::left  << std::setw(26) << clipText(t.getDescription(),26)
+                      << std::left  << std::setw(18) << clipText(t.getDescription(),18)
                       << std::right << std::setw(12) << clipText(formatMoney(t.getAmount()),12)
                       << "\n";
         }
@@ -397,7 +401,10 @@ void Menu::handleChoiceTransaction(int &choiceTransactionManager, bool& isRunnin
     switch (choiceTransactionManager) {
         case 1: {
             std::cout << Color::MAGENTA
-                      << "  [INFO] Choose view mode ([I] Income, [E] Expense, [A] All): "
+                      << "  [INFO] Choose view mode: \n"
+                      << "  [I] Income\n"
+                      << "  [E] Expense\n"
+                      << "  [A] All\n"
                       << Color::RESET;
             char mode{};
             std::cin >> mode;
@@ -413,7 +420,9 @@ void Menu::handleChoiceTransaction(int &choiceTransactionManager, bool& isRunnin
         }
         case 2: {
             std::cout << Color::MAGENTA
-                      << "  [INFO] Choose type ([I] Income / [E] Expense): "
+                      << "  [INFO] Choose type: \n"
+                      << "  [I] Income\n"
+                      << "  [E] Expense\n"
                       << Color::RESET;
             char type{};
             std::cin >> type;
@@ -432,12 +441,12 @@ void Menu::handleChoiceTransaction(int &choiceTransactionManager, bool& isRunnin
             Date tmp = Date::fromString(date);
             bool ok = false;
             if (type == 'I') {
-                if(financeManager.findWallet(walletId)==nullptr||financeManager.findIncomeSource(sourceId)!=nullptr){
+                if(financeManager.findWallet(walletId)==nullptr||financeManager.findIncomeSource(sourceId)==nullptr){
                     ok=false;
                 }
                 else ok = financeManager.addIncome(tmp, sourceId, amount, walletId, description);
             } else if (type == 'E') {
-                if(financeManager.findWallet(walletId)==nullptr||financeManager.findExpenseCategory(sourceId)!=nullptr){
+                if(financeManager.findWallet(walletId)==nullptr||financeManager.findExpenseCategory(sourceId)==nullptr){
                     ok=false;
                 }
                 else ok = financeManager.addExpense(tmp, sourceId, amount, walletId, description);
@@ -508,7 +517,7 @@ static void readTransactionInputLine(const std::string& line,
     return;
 }
 
-static std::string clipText(const std::string& text, size_t maxLen) {
+std::string clipText(const std::string& text, size_t maxLen) {
     if (text.size() <= maxLen) return text;
     if (maxLen <= 2) return text.substr(0, maxLen);
     return text.substr(0, maxLen - 2) + "..";
@@ -521,36 +530,41 @@ void Menu::showRecurringTransaction() const {
         std::cout << "    (No recurring transaction is added)\n";
     } else {
         std::cout << "    "
-              << std::left  << std::setw(6)  << "STT"
+              << std::left  << std::setw(5)  << "STT"
               << std::left  << std::setw(8)  << "Type"
               << std::left  << std::setw(7)  << "ID"
-              << std::left  << std::setw(8)  << "Wallet"
-              << std::left  << std::setw(12) << "Start"
-              << std::left  << std::setw(12) << "End"
-              << std::right << std::setw(13)  << "Amount"
-              << " "
-              << std::left  << std::setw(12)  << "Description"
-              << "\n";
+              << std::left  << std::setw(14) << "Name"
+              << std::left  << std::setw(9)  << "Wallet"
+             << std::left  << std::setw(11) << "Start"
+              << std::left  << std::setw(11) << "End"
+             << std::right << std::setw(13) << "Amount"
+             << " "
+              << std::left  << std::setw(14) << "Description"
+                << "\n";
         std::cout << "    --------------------------------------------------------------------------\n";
 
         for (int i = 0; i < tmp.size(); i++) {
             const auto& r = tmp[i];
             std::string typeStr = (r.getType() == RecurringType::INCOME) ? "INCOME" : "EXPENSE";
-            std::string srcid = r.getSourceOrCategoryId();
+            std::string srcid = r.getId();
+            std::string srcname;
+            if(typeStr=="INCOME") srcname = financeManager.getIncomeSourceName(r.getSourceOrCategoryId());
+            else srcname= financeManager.getExpenseCategoryName(r.getSourceOrCategoryId());
             std::string startStr = r.getStartDate().toString();
             std::string endStr = r.hasEndDate() ? r.getEndDate().toString() : "None";
             long long absAmount = r.getAmount();
 
             std::cout << "    "
-                    << std::left  << std::setw(6)  << ("[" + std::to_string(i + 1) + "]")
+                    << std::left  << std::setw(5)  << ("[" + std::to_string(i + 1) + "]")
                     << std::left  << std::setw(8)  << clipText(typeStr,8)
                     << std::left  << std::setw(7)  << clipText(srcid, 7)
-                    << std::left  << std::setw(8)  << clipText(financeManager.getWalletName(r.getWalletId()), 8)
-                    << std::left  << std::setw(12) << clipText(startStr, 12)
-                    << std::left  << std::setw(12) << clipText(endStr, 12)
+                    << std::left  << std::setw(14)  << clipText(srcname, 14)
+                    << std::left  << std::setw(9)  << clipText(financeManager.getWalletName(r.getWalletId()), 9)
+                    << std::left  << std::setw(11) << clipText(startStr, 11)
+                    << std::left  << std::setw(11) << clipText(endStr, 11)
                     << std::right << std::setw(13)  << clipText(formatMoney(absAmount),13)
                     << " "
-                    << std::left  << std::setw(12)  << clipText(r.getDescription(), 12)
+                    << std::left  << std::setw(14)  << clipText(r.getDescription(), 14)
                     << "\n";
         }
     }
@@ -605,8 +619,8 @@ void Menu::handleChoiceRecurring(int &choiceRecurring, bool& isRunningRecurring)
 
             std::cout << Color::MAGENTA
                       << "  [INFO] Enter: <sourceId> <walletId> <amount> <dayOfMonth> <startDate> <endDate or -> <description>\n"
-                      << "  [INFO] Example (with end date): EXP01 W01 3000000 5 2026-01-01 2026-12-31 Tien phong tro\n"
-                      << "  [INFO] Example (no end date)  : INC01 W02 15000000 15 2026-06-01 - Luong hang thang\n"
+                      << "  [INFO] Example (with end date): C1 W1 W01 3000000 5 2026-01-01 2026-12-31 Rent\n"
+                      << "  [INFO] Example (no end date)  : S1 W2 15000000 15 2026-06-01 - Monthly salary\n"
                       << Color::RESET << "  ";
 
             std::string sourceId, walletId, description;
@@ -657,7 +671,9 @@ void Menu::handleChoiceRecurring(int &choiceRecurring, bool& isRunningRecurring)
 
 static bool readRecurringType(RecurringType& outType) {
     std::cout << Color::MAGENTA
-              << "  [INFO] Choose type ([I] Income / [E] Expense): "
+              << "  [INFO] Choose type: \n"
+              << "  [I] Income\n"
+              << "  [E] Expense\n"
               << Color::RESET;
     char typeChar{};
     if (!(std::cin >> typeChar)) {
@@ -744,7 +760,6 @@ void Menu::runStatisticsManager() {
     while (isRunningStats) {
         clearScreen();
         showStatisticsDashboard();
-
         if (!(std::cin >> choiceStats)) {
             std::cout << "\n  " << Color::RED << "[ERROR] Please enter a valid integer!" << Color::RESET << "\n";
             std::cin.clear();
@@ -813,7 +828,7 @@ void Menu::handleChoiceStatistics(int &choiceStats, bool& isRunningStats) {
                 std::cout << Color::RED << "  [ERROR] Invalid start date!\n" << Color::RESET;
                 break;
             }
-            std::cout<<"  [INFO] Enter start date (YYYY-MM-DD):\n  > ";
+            std::cout<<"  [INFO] Enter end date (YYYY-MM-DD):\n  > ";
             if (!readSingleDate(endDate)) {
                 std::cout << Color::RED << "  [ERROR] Invalid end date!\n" << Color::RESET;
                 break;
@@ -822,7 +837,6 @@ void Menu::handleChoiceStatistics(int &choiceStats, bool& isRunningStats) {
             std::string walletId;
             std::getline(std::cin, walletId);
             long long totalIncome, totalExpense , netBalance;
-            //Wallet *wal=financeManager.findWallet(walletId);
             if(financeManager.findWallet(walletId) == nullptr){
                 std::cout << Color::RED << "  [ERROR] Invalid wallet id!\n" << Color::RESET;
                 break;
@@ -1040,7 +1054,7 @@ static void inputYearsUntilStop(DynamicArray<int>& years) {
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 }
 
-static std::string formatMoney(long long amount) {
+std::string formatMoney(long long amount) {
     bool neg = amount < 0;
     unsigned long long val = neg ? static_cast<unsigned long long>(-(amount + 1)) + 1ULL
                                  : static_cast<unsigned long long>(amount);

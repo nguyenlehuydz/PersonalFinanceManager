@@ -7,10 +7,9 @@
 #include <string>
 #include <sstream>
 #include <stdexcept>
+#include <cctype>
 
 void readLine(const std::string& line, std::string& id, std::string& name);
-
-Menu::Menu(FinanceManager& manager) : financeManager(manager) {}
 
 void Menu::showIncomeSource() const {
     std::cout << Color::BOLD << "  INCOME SOURCE:\n" << Color::RESET;
@@ -186,7 +185,7 @@ void Menu::handleChoiceExpenseCategory(int &choiceExpenseCategory, bool &isRunni
             std::cout << Color::MAGENTA << "  [INFO] Expense category will be updated for the entered ID." << Color::RESET << "\n";
             std::cout << Color::MAGENTA << "  [INFO] Pls enter your expense category's id and name respectively: " << Color::RESET << "\n";
             std::string line,name,id;
-            std::getline(cin,line);
+            std::getline(std::cin,line);
             readLine(line,id,name);
             if(financeManager.editExpenseCategory(id,name))std::cout << Color::MAGENTA << " SAVED!!! " << Color::RESET << "\n";
             else std::cout << Color::MAGENTA << " [ERROR]Id was not found!!!" << Color::RESET << "\n";
@@ -219,7 +218,7 @@ void Menu::runExpenseCategoryManager(){
     int choiceExpenseCategory{};
     while (isRunningExpenseCategory) {
         clearScreen();
-        Menu::showIncomeSourceDashboard();
+        Menu::showExpenseCategoryDashboard();
         if (!(std::cin >> choiceExpenseCategory)) {
             std::cout << "\n  " << Color::RED << "[ERROR] Please enter a valid integer!" << Color::RESET << "\n";
             std::cin.clear();
