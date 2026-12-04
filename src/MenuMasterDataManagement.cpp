@@ -3,28 +3,14 @@
 #include <limits>
 #include <cstdlib>
 #include <iomanip>
+#include <algorithm>
 #include <string>
+#include <sstream>
+#include <stdexcept>
+
+void readLine(const std::string& line, std::string& id, std::string& name);
 
 Menu::Menu(FinanceManager& manager) : financeManager(manager) {}
-
-namespace Color {
-    const std::string RESET = "\033[0m";
-    const std::string BOLD = "\033[1m";
-    const std::string CYAN = "\033[36m";
-    const std::string GREEN = "\033[32m";
-    const std::string YELLOW = "\033[33m";
-    const std::string RED = "\033[31m";
-    const std::string MAGENTA = "\033[35m";
-}
-
-void Menu::clearScreen() const {
-#ifdef _WIN32
-    std::system("cls");
-#else
-    std::system("clear");
-#endif
-}
-
 
 void Menu::showIncomeSource() const {
     std::cout << Color::BOLD << "  INCOME SOURCE:\n" << Color::RESET;
@@ -79,6 +65,7 @@ void Menu::handleChoiceIncomeSource(int &choiceIncomeSource, bool &isRunningInco
             std::cout << Color::MAGENTA << "  [INFO] Income source will be updated for the entered ID." << Color::RESET << "\n";
             std::cout << Color::MAGENTA << "  [INFO] Pls enter your income source's id and name respectively: " << Color::RESET << "\n";
             std::string line,name,id;
+            std::getline(std::cin, line);
             readLine(line,id,name);
             if(financeManager.editIncomeSource(id,name))std::cout << Color::MAGENTA << " SAVED!!! " << Color::RESET << "\n";
             else std::cout << Color::MAGENTA << " [ERROR]Id was not found!!!" << Color::RESET << "\n";
@@ -121,7 +108,7 @@ void Menu::runIncomeSourceManager(){
             continue;
         }
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        handleChoiceTransaction(choiceIncomeSource, isRunningIncomeSource);
+        handleChoiceIncomeSource(choiceIncomeSource, isRunningIncomeSource);
         if (isRunningIncomeSource) {
             std::cout << "\n  Press Enter to continue...";
             std::cin.get();
@@ -183,7 +170,7 @@ void Menu::showExpenseCategoryDashboard()const{
     return;
 }
 
-void Menu::handleChoiceTransaction(int &choiceExpenseCategory, bool &isRunningExpenseCategory){
+void Menu::handleChoiceExpenseCategory(int &choiceExpenseCategory, bool &isRunningExpenseCategory){
     std::cout << "\n";
     switch (choiceExpenseCategory) {
         case 1:{
@@ -199,6 +186,7 @@ void Menu::handleChoiceTransaction(int &choiceExpenseCategory, bool &isRunningEx
             std::cout << Color::MAGENTA << "  [INFO] Expense category will be updated for the entered ID." << Color::RESET << "\n";
             std::cout << Color::MAGENTA << "  [INFO] Pls enter your expense category's id and name respectively: " << Color::RESET << "\n";
             std::string line,name,id;
+            std::getline(cin,line);
             readLine(line,id,name);
             if(financeManager.editExpenseCategory(id,name))std::cout << Color::MAGENTA << " SAVED!!! " << Color::RESET << "\n";
             else std::cout << Color::MAGENTA << " [ERROR]Id was not found!!!" << Color::RESET << "\n";
@@ -241,7 +229,7 @@ void Menu::runExpenseCategoryManager(){
             continue;
         }
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        handleChoiceTransaction(choiceExpenseCategory, isRunningExpenseCategory);
+        handleChoiceExpenseCategory(choiceExpenseCategory, isRunningExpenseCategory);
         if (isRunningExpenseCategory) {
             std::cout << "\n  Press Enter to continue...";
             std::cin.get();
@@ -252,13 +240,13 @@ void Menu::runExpenseCategoryManager(){
 
 void Menu::showMasterManagementDashboard()const {
     showHeader();
-    std::cout << Color::BOLD << "  MASTER MANAGEMENT: " << Color::RESET;
+    std::cout << Color::BOLD << "  MASTER MANAGEMENT: \n" << Color::RESET;
     std::cout << "  --------------------------------------------------\n";
     std::cout << Color::YELLOW << "  MENU:\n" << Color::RESET;
     std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " Wallet Management\n";
     std::cout << "  " << Color::GREEN << "[2]" << Color::RESET << " Income Source Management\n";
     std::cout << "  " << Color::GREEN << "[3]" << Color::RESET << " Expense Category Management\n";
-    std::cout << "  " << Color::RED << "[0]" << Color::RESET << " Exit Application\n";
+    std::cout << "  " << Color::RED << "[0]" << Color::RESET << " Back to Dashboard\n";
     std::cout << "  --------------------------------------------------\n";
     std::cout << Color::BOLD << "  Enter your choice: " << Color::RESET;
     return;
@@ -269,7 +257,6 @@ void Menu::runMasterManagement() {
     int choiceMaster{};
     while (isRunningMaster) {
         clearScreen();
-        showHeader();
         showMasterManagementDashboard();
         if (!(std::cin >> choiceMaster)) {
             std::cout << "\n  " << Color::RED << "[ERROR] Please enter a valid integer!" << Color::RESET << "\n";
@@ -280,7 +267,7 @@ void Menu::runMasterManagement() {
             continue;
         }
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        handleChoice(choiceMaster, isRunningMaster);
+        handleChoiceMasterManagement(choiceMaster, isRunningMaster);
         if (isRunningMaster) {
             std::cout << "\n  Press Enter to continue...";
             std::cin.get();
@@ -308,12 +295,12 @@ void Menu::handleChoiceMasterManagement(int &choiceMaster, bool &isRunningMaster
             break;
         }
         case 0:{
-            std::cout << Color::GREEN << "  Thank you for using the application. Goodbye!" << Color::RESET << "\n";
+            std::cout << Color::GREEN << "  Return to Dashboard now!!!" << Color::RESET << "\n";
             isRunningMaster = false;
             break;
         }
         default:{
-            std::cout << Color::RED << "  [ERROR] Invalid choice! Please select a number from 0 to 4." << Color::RESET << "\n";
+            std::cout << Color::RED << "  [ERROR] Invalid choice! Please select a number from 0 to 3." << Color::RESET << "\n";
             break;
         }
     }

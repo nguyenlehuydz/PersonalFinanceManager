@@ -6,18 +6,29 @@
 #include <algorithm>
 #include <string>
 #include <sstream>
+#include <stdexcept>
+
+
+static void inputYearsUntilStop(DynamicArray<int>& years);
+static bool readSingleDate(Date& outDate);
+static bool readRecurringInputLine(std::string& sourceId,
+                                   std::string& walletId,
+                                   long long& amount,
+                                   int& dayOfMonth,
+                                   Date& startDate,
+                                   bool& hasEndDate,
+                                   Date& endDate,
+                                   std::string& description);
+static bool readRecurringType(RecurringType& outType);
+static void readTransactionInputLine(const std::string& line,
+                                   std::string& date,
+                                   std::string& sourceId,
+                                   std::string& walletId,
+                                   long long& amount,
+                                   std::string& description);
+void readWalletLine(const std::string& line, std::string& id, std::string& name, long long& balance);
 
 Menu::Menu(FinanceManager& manager) : financeManager(manager) {}
-
-namespace Color {
-    const std::string RESET = "\033[0m";
-    const std::string BOLD = "\033[1m";
-    const std::string CYAN = "\033[36m";
-    const std::string GREEN = "\033[32m";
-    const std::string YELLOW = "\033[33m";
-    const std::string RED = "\033[31m";
-    const std::string MAGENTA = "\033[35m";
-}
 
 void Menu::clearScreen() const {
 #ifdef _WIN32
@@ -218,6 +229,7 @@ void Menu::handleChoiceWallet(int &choiceWalletManager, bool &isRunningWalletMan
             std::cout << Color::MAGENTA << "  [INFO] Pls enter your wallet's id, name and balance respectively: " << Color::RESET << "\n";
             std::string line,name,id;
             long long balance;
+            std::getline(cin,line);
             readWalletLine(line,id,name,balance);
             if(financeManager.editWallet(id,name,balance))std::cout << Color::MAGENTA << " SAVED!!! " << Color::RESET << "\n";
             else std::cout << Color::MAGENTA << " [ERROR]Id was not found!!!" << Color::RESET << "\n";
@@ -262,7 +274,13 @@ void readWalletLine(const std::string& line, std::string& id, std::string& name,
     }
 
     if (!lastToken.empty()) {
-        balance = std::stoll(lastToken);
+        try {
+            balance = std::stoll(lastToken);
+        } catch (const std::invalid_argument&) {
+            balance = 0;
+        } catch (const std::out_of_range&) {
+            balance = 0;
+        }
     }
     return;
 }
@@ -447,10 +465,11 @@ void Menu::handleChoiceTransaction(int &choiceTransactionManager, bool& isRunnin
             }
             break;
         }
-        case 0:
+        case 0:{
             std::cout << Color::GREEN << "  Return to Dashboard now!!!" << Color::RESET << "\n";
             isRunningTransactionManager = false;
             break;
+        }
         default:{
             std::cout << Color::RED << "  [ERROR] Invalid choice! Please select a number from 0 to 3." << Color::RESET << "\n";
             break;
@@ -840,7 +859,7 @@ void Menu::handleChoiceStatistics(int &choiceStats, bool& isRunningStats) {
                     std::cout << "    "
                               << std::left  << std::setw(6)  << ("[" + std::to_string(++cnt) + "]")
                               << std::left  << std::setw(12) << clipText(tmp.getDate().toString(),12)
-                              << std::left  << std::setw(9)  << ("INCOME")
+                              << std::left  << std::setw(9)  << ("EXPENSE")
                               << std::left  << std::setw(26) << clipText(tmp.getDescription(), 26)
                               << std::right << std::setw(12) << clipText(formatMoney(tmp.getAmount()),12)
                               << "\n";

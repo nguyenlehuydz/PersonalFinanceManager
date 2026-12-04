@@ -2,10 +2,22 @@
 #define MENU_H
 #include "../include/FinanceManager.h"
 
+namespace Color {
+    const std::string RESET = "\033[0m";
+    const std::string BOLD = "\033[1m";
+    const std::string CYAN = "\033[36m";
+    const std::string GREEN = "\033[32m";
+    const std::string YELLOW = "\033[33m";
+    const std::string RED = "\033[31m";
+    const std::string MAGENTA = "\033[35m";
+}
+
 class Menu{
 public:
     void run();
     explicit Menu(FinanceManager& manager);
+    static std::string formatMoney(long long amount);
+    static std::string clipText(const std::string& text, size_t maxLen);
 private:
     FinanceManager &financeManager;
     void showAvailableYears() const;
@@ -54,26 +66,6 @@ private:
     void handleChoiceStatistics(int &choiceStatistics, bool &isRunningStatistics);
 
 };
-static std::string formatMoney(long long amount);
-static std::string clipText(const std::string& text, size_t maxLen);
-static void inputYearsUntilStop(DynamicArray<int>& years);
-static bool readSingleDate(Date& outDate);
-static bool readRecurringInputLine(std::string& sourceId,
-                                   std::string& walletId,
-                                   long long& amount,
-                                   int& dayOfMonth,
-                                   Date& startDate,
-                                   bool& hasEndDate,
-                                   Date& endDate,
-                                   std::string& description);
-static bool readRecurringType(RecurringType& outType);
-static void readTransactionInputLine(const std::string& line,
-                                   std::string& date,
-                                   std::string& sourceId,
-                                   std::string& walletId,
-                                   long long& amount,
-                                   std::string& description);
-void readWalletLine(const std::string& line, std::string& id, std::string& name, long long& balance);
 #endif
 
 
