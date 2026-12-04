@@ -16,7 +16,9 @@ int main() {
     int recCnt = manager.checkAndProcessRecurring(today);
     if (recCnt) {
         std::cout << "[i] Processed " << recCnt << " recurring transaction for the current cycle ("
-                  << (today.getMonth() < 10? "0" : "") << today.getMonth() << "/" << today.getYear() << ")";
+                  << (today.getMonth() < 10? "0" : "") << today.getMonth() << "/" << today.getYear() << ")" << '\n';
+        std::cout << "Press Enter to continue to Dashboard...";
+        std::cin.get();
     }
 
     Menu ui(manager);
