@@ -5,6 +5,8 @@
 #include "Income.h"
 #include "Expense.h"
 #include "RecurringTransaction.h"
+#include "IncomeSource.h"
+#include "ExpenseCategory.h"
 
 struct SourceSummary {
     std::string sourceID;
