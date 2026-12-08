@@ -46,7 +46,7 @@ void Menu::showIncomeSourceDashboard()const{
     std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " Add Income Source\n";
     std::cout << "  " << Color::GREEN << "[2]" << Color::RESET << " Edit Income Source\n";
     std::cout << "  " << Color::GREEN << "[3]" << Color::RESET << " Delete Income Source\n";
-    std::cout << "  " << Color::GREEN << "[0]" << Color::RESET << " Back to Dashboard\n";
+    std::cout << "  " << Color::RED << "[0]" << Color::RESET << " Back to Dashboard\n";
     std::cout << "  ----------------------------------------------------------------------------------\n";
     std::cout << Color::BOLD << "  Enter your choice: " << Color::RESET;
     return;
@@ -57,13 +57,13 @@ void Menu::handleChoiceIncomeSource(int &choiceIncomeSource, bool &isRunningInco
     switch (choiceIncomeSource) {
         case 1:{
             std::string id, name;
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter your income source's id: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter your income source's id: " << Color::RESET;
             if (!readId(id)) {
                 std::cout << Color::RED << "  [ERROR] Invalid ID!!!\n" << Color::RESET;
                 break;
             }
 
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter your income source's name: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter your income source's name: " << Color::RESET;
             if (!readName(name)) {
                 std::cout << Color::RED << "  [ERROR] Invalid name!!!\n" << Color::RESET;
                 break;
@@ -75,13 +75,13 @@ void Menu::handleChoiceIncomeSource(int &choiceIncomeSource, bool &isRunningInco
         case 2:{
             std::cout << Color::MAGENTA << "  [INFO] Income source will be updated for the entered ID." << Color::RESET << "\n";
             std::string id, name;
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter your income source's id: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter your income source's id: " << Color::RESET;
             if (!readId(id)) {
                 std::cout << Color::RED << "  [ERROR] Invalid ID!!!\n" << Color::RESET;
                 break;
             }
 
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter your income source's name: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter your income source's name: " << Color::RESET;
             if (!readName(name)) {
                 std::cout << Color::RED << "  [ERROR] Invalid name!!!\n" << Color::RESET;
                 break;
@@ -92,7 +92,7 @@ void Menu::handleChoiceIncomeSource(int &choiceIncomeSource, bool &isRunningInco
         }
         case 3:{
             std::cout << Color::MAGENTA << "  [INFO] Income source will be deleted for the entered ID." << Color::RESET << "\n";
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter your income source's id: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter your income source's id: " << Color::RESET;
             std::string id;
             if (!readId(id)) {
                 std::cout << Color::RED << "  [ERROR] Invalid ID!!!\n" << Color::RESET;
@@ -125,14 +125,14 @@ void Menu::runIncomeSourceManager(){
             std::cout << "\n  " << Color::RED << "[ERROR] Please enter a valid integer!" << Color::RESET << "\n";
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "\n  Press Enter to continue...";
+            std::cout <<Color::CYAN<< "\n  Press Enter to continue..."<<Color::RESET;
             std::cin.get();
             continue;
         }
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         handleChoiceIncomeSource(choiceIncomeSource, isRunningIncomeSource);
         if (isRunningIncomeSource) {
-            std::cout << "\n  Press Enter to continue...";
+            std::cout <<Color::CYAN<< "\n  Press Enter to continue..."<<Color::RESET;
             std::cin.get();
         }
     }
@@ -169,7 +169,7 @@ void Menu::showExpenseCategoryDashboard()const{
     std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " Add Expense Category\n";
     std::cout << "  " << Color::GREEN << "[2]" << Color::RESET << " Edit Expense Category\n";
     std::cout << "  " << Color::GREEN << "[3]" << Color::RESET << " Delete Expense Category\n";
-    std::cout << "  " << Color::GREEN << "[0]" << Color::RESET << " Back to Dashboard\n";
+    std::cout << "  " << Color::RED << "[0]" << Color::RESET << " Back to Dashboard\n";
     std::cout << "  ----------------------------------------------------------------------------------\n";
     std::cout << Color::BOLD << "  Enter your choice: " << Color::RESET;
     return;
@@ -180,12 +180,12 @@ void Menu::handleChoiceExpenseCategory(int &choiceExpenseCategory, bool &isRunni
     switch (choiceExpenseCategory) {
         case 1:{
             std::string id, name;
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter your income source's id: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter your expense category's id: " << Color::RESET;
             if (!readId(id)) {
                 std::cout << Color::RED << "  [ERROR] Invalid ID!!!\n" << Color::RESET;
                 break;
             }
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter your income source's name: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter your expense category's name: " << Color::RESET;
             if (!readName(name)) {
                 std::cout << Color::RED << "  [ERROR] Invalid name!!!\n" << Color::RESET;
                 break;
@@ -197,13 +197,13 @@ void Menu::handleChoiceExpenseCategory(int &choiceExpenseCategory, bool &isRunni
         case 2:{
             std::cout << Color::MAGENTA << "  [INFO] Expense category will be updated for the entered ID." << Color::RESET << "\n";
             std::string id, name;
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter your income source's id: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter your expense category's id: " << Color::RESET;
             if (!readId(id)) {
                 std::cout << Color::RED << "  [ERROR] Invalid ID!!!\n" << Color::RESET;
                 break;
             }
 
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter your income source's name: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter your expense category's name: " << Color::RESET;
             if (!readName(name)) {
                 std::cout << Color::RED << "  [ERROR] Invalid name!!!\n" << Color::RESET;
                 break;
@@ -213,8 +213,8 @@ void Menu::handleChoiceExpenseCategory(int &choiceExpenseCategory, bool &isRunni
             break;
         }
         case 3:{
-            std::cout << Color::MAGENTA << "  [INFO] Expense category will be deleted for the entered ID." << Color::RESET;
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter your expense category's id: " << Color::RESET << "\n";
+            std::cout << Color::MAGENTA << "  [INFO] Expense category will be deleted for the entered ID." << Color::RESET<<"\n";
+            std::cout << Color::MAGENTA << "  [INFO] Please enter your expense category's id: " << Color::RESET;
             std::string id;
             if (!readId(id)) {
                 std::cout << Color::RED << "  [ERROR] Invalid ID!!!\n" << Color::RESET;
@@ -247,14 +247,14 @@ void Menu::runExpenseCategoryManager(){
             std::cout << "\n  " << Color::RED << "[ERROR] Please enter a valid integer!" << Color::RESET << "\n";
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "\n  Press Enter to continue...";
+            std::cout <<Color::CYAN<< "\n  Press Enter to continue..."<<Color::RESET;
             std::cin.get();
             continue;
         }
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         handleChoiceExpenseCategory(choiceExpenseCategory, isRunningExpenseCategory);
         if (isRunningExpenseCategory) {
-            std::cout << "\n  Press Enter to continue...";
+            std::cout <<Color::CYAN<< "\n  Press Enter to continue..."<<Color::RESET;
             std::cin.get();
         }
     }
@@ -285,14 +285,14 @@ void Menu::runMasterManagement() {
             std::cout << "\n  " << Color::RED << "[ERROR] Please enter a valid integer!" << Color::RESET << "\n";
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "\n  Press Enter to continue...";
+            std::cout <<Color::CYAN<< "\n  Press Enter to continue..."<<Color::RESET;
             std::cin.get();
             continue;
         }
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         handleChoiceMasterManagement(choiceMaster, isRunningMaster);
         if (isRunningMaster) {
-            std::cout << "\n  Press Enter to continue...";
+            std::cout <<Color::CYAN<< "\n  Press Enter to continue..."<<Color::RESET;
             std::cin.get();
         }
     }

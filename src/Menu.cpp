@@ -11,7 +11,7 @@
 
 static void inputYearsUntilStop(DynamicArray<int>& years);
 static bool readSingleDate(Date& outDate);
-static bool readRecurringType(RecurringType& outType);
+static bool readRecurringType(char& outType);
 static std::string xuliWhitespace(const std::string& s);
 static bool readNonEmptyLine(std::string& out);
 static bool readId(std::string& id);
@@ -98,14 +98,14 @@ void Menu::run() {
             std::cout << "\n  " << Color::RED << "[ERROR] Please enter a valid integer!" << Color::RESET << "\n";
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "\n  Press Enter to continue...";
+            std::cout <<Color::CYAN<< "\n  Press Enter to continue..."<<Color::RESET;
             std::cin.get();
             continue;
         }
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         handleChoice(choice, isRunning);
         if (isRunning) {
-            std::cout << "\n  Press Enter to continue...";
+            std::cout <<Color::CYAN<< "\n  Press Enter to continue..."<<Color::RESET;
             std::cin.get();
         }
     }
@@ -165,6 +165,35 @@ void Menu::showWalletVer2() const {
     return;
 }
 
+void Menu::showWalletVer3() const {
+    std::cout << Color::BOLD << "  WALLET LISTS:\n" << Color::RESET;
+    auto tmpwallets= financeManager.getWallets();
+    if (tmpwallets.size() == 0) {
+        std::cout << "    (No wallet is added)\n";
+    }
+    else{
+        std::cout << "  "
+                << std::left  << std::setw(6)  << "STT"
+                << std::left  << std::setw(10) << "ID"
+                << std::left  << std::setw(22) << "Wallet Name"
+                << std::right << std::setw(44) << "Balance"
+                << "\n";
+        std::cout << "  ----------------------------------------------------------------------------------\n";
+
+        for (int i = 0; i < tmpwallets.size(); ++i) {
+            const Wallet& w = tmpwallets[i];
+            std::cout << "  "
+                    << std::left  << std::setw(6)  << ("[" + std::to_string(i + 1) + "]")
+                    << std::left  << std::setw(10) << clipText(w.getId(),10)
+                    << std::left  << std::setw(22) << clipText(w.getName(),22)
+                    << std::right << std::setw(44) << clipText(formatMoney(financeManager.getWalletBalance(w.getId())),20)
+                    << "\n";
+        }
+    }
+    std::cout << "  ----------------------------------------------------------------------------------\n";
+    return;
+}
+
 void Menu::runWalletManager() {
     bool isRunningWalletManager = true;
     int choiceWalletManager{};
@@ -175,14 +204,14 @@ void Menu::runWalletManager() {
             std::cout << "\n  " << Color::RED << "[ERROR] Please enter a valid integer!" << Color::RESET << "\n";
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "\n  Press Enter to continue...";
+            std::cout <<Color::CYAN<< "\n  Press Enter to continue..."<<Color::RESET;
             std::cin.get();
             continue;
         }
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         handleChoiceWallet(choiceWalletManager, isRunningWalletManager);
         if (isRunningWalletManager) {
-            std::cout << "\n  Press Enter to continue...";
+            std::cout <<Color::CYAN<< "\n  Press Enter to continue..."<<Color::RESET;
             std::cin.get();
         }
     }
@@ -195,7 +224,7 @@ void Menu::showWalletDashboard()const {
     std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " Add Wallet\n";
     std::cout << "  " << Color::GREEN << "[2]" << Color::RESET << " Edit Wallet\n";
     std::cout << "  " << Color::GREEN << "[3]" << Color::RESET << " Delete Wallet\n";
-    std::cout << "  " << Color::GREEN << "[0]" << Color::RESET << " Back to Dashboard\n";
+    std::cout << "  " << Color::RED << "[0]" << Color::RESET << " Back to Dashboard\n";
     std::cout << "  ----------------------------------------------------------------------------------\n";
     std::cout << Color::BOLD << "  Enter your choice: " << Color::RESET;
     return;
@@ -207,17 +236,17 @@ void Menu::handleChoiceWallet(int &choiceWalletManager, bool &isRunningWalletMan
         case 1:{
             std::string name,id;
             long long balance;
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter your wallet's id: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter your wallet's id: " << Color::RESET;
             if(!readId(id)){
                 std::cout << Color::MAGENTA << "  [ERROR] Invalid ID!!!" << Color::RESET << "\n";
                 break;
             }
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter your wallet's name: " << Color::RESET ;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter your wallet's name: " << Color::RESET ;
             if(!readName(name)){
                 std::cout << Color::MAGENTA << "  [ERROR] Invalid name!!!" << Color::RESET << "\n";
                 break;
             }
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter your wallet's balance: " << Color::RESET ;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter your wallet's balance: " << Color::RESET ;
             if(!readBalance(balance)||balance<=0){
                 std::cout << Color::MAGENTA << "  [ERROR] Invalid balance!!!" << Color::RESET << "\n";
                 break;
@@ -230,17 +259,17 @@ void Menu::handleChoiceWallet(int &choiceWalletManager, bool &isRunningWalletMan
             std::cout << Color::MAGENTA << "  [INFO] Wallet will be updated for the entered ID." << Color::RESET << "\n";
             std::string name,id;
             long long balance;
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter your wallet's id: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter your wallet's id: " << Color::RESET;
             if(!readId(id)){
                 std::cout << Color::MAGENTA << "  [ERROR] Invalid ID!!!" << Color::RESET << "\n";
                 break;
             }
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter your wallet's name: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter your wallet's name: " << Color::RESET;
             if(!readName(name)){
                 std::cout << Color::MAGENTA << "  [ERROR] Invalid name!!!" << Color::RESET << "\n";
                 break;
             }
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter your wallet's balance: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter your wallet's balance: " << Color::RESET;
             if(!readBalance(balance)||balance<=0){
                 std::cout << Color::MAGENTA << "  [ERROR] Invalid balance!!!" << Color::RESET << "\n";
                 break;
@@ -251,7 +280,7 @@ void Menu::handleChoiceWallet(int &choiceWalletManager, bool &isRunningWalletMan
         }
         case 3:{
             std::cout << Color::MAGENTA << "  [INFO] Wallet will be deleted for the entered ID." << Color::RESET << "\n";
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter your wallet's id: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter your wallet's id: " << Color::RESET;
             std::string id;
             if(!readId(id)){
                 std::cout << Color::MAGENTA << "  [ERROR] Invalid ID!!!" << Color::RESET << "\n";
@@ -342,25 +371,29 @@ void Menu::showExpenseTransaction() const {
 
 void Menu::showTransactionDashboard()const {
     showHeader();
-    showIncomeSource();
+    // showIncomeSource();
+    // std::cout << "  ----------------------------------------------------------------------------------\n";
+    // std::cout << "\n\n";
+    // showExpenseCategory();
+    // std::cout << "  ----------------------------------------------------------------------------------\n";
+    // std::cout << "\n\n";
+    // showWalletVer3();
+    // std::cout << "\n\n";
+    // if (txViewMode == 'I') {
+    //     showIncomeTransaction();
+    // } else if (txViewMode == 'E') {
+    //     showExpenseTransaction();
+    // } else {
+    //     showIncomeTransaction();
+    //     std::cout << "\n";
+    //     showExpenseTransaction();
+    // }
+    std::cout << Color::BOLD << "  NAVIGATION MENU:\n" << Color::RESET;
     std::cout << "  ----------------------------------------------------------------------------------\n";
-    showExpenseCategory();
-    std::cout << "  ----------------------------------------------------------------------------------\n";
-    showWalletVer2();
-    if (txViewMode == 'I') {
-        showIncomeTransaction();
-    } else if (txViewMode == 'E') {
-        showExpenseTransaction();
-    } else {
-        showIncomeTransaction();
-        std::cout << "\n";
-        showExpenseTransaction();
-    }
-    std::cout << "  ----------------------------------------------------------------------------------\n";
-    std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " Switch View (Income / Expense / All)\n";
+    std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " View (Income / Expense / All)\n";
     std::cout << "  " << Color::GREEN << "[2]" << Color::RESET << " Add Transaction\n";
     std::cout << "  " << Color::GREEN << "[3]" << Color::RESET << " Delete Transaction\n";
-    std::cout << "  " << Color::GREEN << "[0]" << Color::RESET << " Back to Dashboard\n";
+    std::cout << "  " << Color::RED << "[0]" << Color::RESET << " Back to Dashboard\n";
     std::cout << "  ----------------------------------------------------------------------------------\n";
     std::cout << Color::BOLD << "  Enter your choice: " << Color::RESET;
     return;
@@ -376,14 +409,14 @@ void Menu::runTransactionManager() {
             std::cout << "\n  " << Color::RED << "[ERROR] Please enter a valid integer!" << Color::RESET << "\n";
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "\n  Press Enter to continue...";
+            std::cout <<Color::CYAN<< "\n  Press Enter to continue..."<<Color::RESET;
             std::cin.get();
             continue;
         }
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         handleChoiceTransaction(choiceTransactionManager, isRunningTransactionManager);
         if (isRunningTransactionManager) {
-            std::cout << "\n  Press Enter to continue...";
+            std::cout <<Color::CYAN<< "\n  Press Enter to continue..."<<Color::RESET;
             std::cin.get();
         }
     }
@@ -405,63 +438,100 @@ void Menu::handleChoiceTransaction(int &choiceTransactionManager, bool& isRunnin
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             mode = static_cast<char>(std::toupper(static_cast<unsigned char>(mode)));
             if (mode == 'I' || mode == 'E' || mode == 'A') {
+                clearScreen();
+                showHeader();
                 txViewMode = mode;
-                std::cout << Color::GREEN << "  [INFO] Display mode updated!\n" << Color::RESET;
+                if (txViewMode == 'I') {
+                    showIncomeTransaction();
+                } else if (txViewMode == 'E') {
+                    showExpenseTransaction();
+                } else {
+                    showIncomeTransaction();
+                    std::cout << "\n\n";
+                    showExpenseTransaction();
+                }
             } else {
                 std::cout << Color::RED << "  [ERROR] Invalid view mode!\n" << Color::RESET;
             }
+            std::cout << "  ----------------------------------------------------------------------------------\n";
             break;
         }
         case 2: {
             std::cout << Color::MAGENTA
                       << "  [INFO] Choose type: \n"
                       << "  [I] Income\n"
-                      << "  [E] Expense\n  > "
+                      << "  [E] Expense\n"
+                      << Color::RESET
+                      << Color::RED
+                      << "  [0] Back to Dashboard\n  > "
                       << Color::RESET;
+            
             char type{};
             std::cin >> type;
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             type = static_cast<char>(std::toupper(static_cast<unsigned char>(type)));
+            if(type == '0'){
+                std::cout << Color::GREEN << "  Return to Dashboard now!!!" << Color::RESET << "\n";
+                break;
+            }
             if (type != 'I' && type != 'E') {
                 std::cout << Color::RED << " [ERROR] Invalid transaction type!\n" << Color::RESET;
                 break;
             }
+            if(type == 'I'){
+                clearScreen();
+                showHeader();
+                showIncomeSource();
+                std::cout << "  ----------------------------------------------------------------------------------\n";
+                std::cout << "\n\n";
+                showWalletVer3();
+                std::cout << "\n\n";
+            }
+            if(type == 'E'){
+                clearScreen();
+                showHeader();
+                showExpenseCategory();
+                std::cout << "  ----------------------------------------------------------------------------------\n";
+                std::cout << "\n\n";
+                showWalletVer3();
+                std::cout << "\n\n";
+            }
             std::string sourceId, walletId, description,categoryId;
             long long amount = 0;
             Date date;
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter date (YYYY-MM-DD): " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter date (YYYY-MM-DD):\n  > " << Color::RESET;
             if (!readSingleDate(date)) {
-                std::cout << Color::MAGENTA << "  [ERROR] Invalid date!!!" << Color::RESET << "\n";
+                std::cout << Color::RED << "  [ERROR] Invalid date!!!" << Color::RESET << "\n";
                 break;
             }
             if (type == 'I'){
-                std::cout << Color::MAGENTA << "  [INFO] Pls enter source ID: " << Color::RESET;
+                std::cout << Color::MAGENTA << "  [INFO] Please enter source ID: \n  > " << Color::RESET;
                 if (!readId(sourceId)) {
-                    std::cout << Color::MAGENTA << "  [ERROR] Invalid source ID!!!" << Color::RESET << "\n";
+                    std::cout << Color::RED << "  [ERROR] Invalid source ID!!!" << Color::RESET << "\n";
                     break;
                 }
             }
             else if(type == 'E'){
-                std::cout << Color::MAGENTA << "  [INFO] Pls enter caterory ID: " << Color::RESET;
+                std::cout << Color::MAGENTA << "  [INFO] Please enter caterory ID:\n  > " << Color::RESET;
                 if (!readId(categoryId)) {
-                    std::cout << Color::MAGENTA << "  [ERROR] Invalid category ID!!!" << Color::RESET << "\n";
+                    std::cout << Color::RED << "  [ERROR] Invalid category ID!!!" << Color::RESET << "\n";
                     break;
                 }
             }
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter wallet ID: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter wallet ID: \n  > " << Color::RESET;
             if (!readId(walletId)) {
-                std::cout << Color::MAGENTA << "  [ERROR] Invalid wallet ID!!!" << Color::RESET << "\n";
+                std::cout << Color::RED << "  [ERROR] Invalid wallet ID!!!" << Color::RESET << "\n";
                 break;
             }
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter amount: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter amount: \n  > " << Color::RESET;
             if (!readBalance(amount) || amount <= 0) {
-                std::cout << Color::MAGENTA << "  [ERROR] Invalid amount!!!" << Color::RESET << "\n";
+                std::cout << Color::RED << "  [ERROR] Invalid amount!!!" << Color::RESET << "\n";
                 break;
             }
 
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter description: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter description: \n  > " << Color::RESET;
             if (!readName(description)) {
-                std::cout << Color::MAGENTA << "  [ERROR] Invalid description!!!" << Color::RESET << "\n";
+                std::cout << Color::RED << "  [ERROR] Invalid description!!!" << Color::RESET << "\n";
                 break;
             }
             bool ok = false;
@@ -485,9 +555,15 @@ void Menu::handleChoiceTransaction(int &choiceTransactionManager, bool& isRunnin
             break;
         }
         case 3: {
+            clearScreen();
+            showIncomeTransaction();
+            std::cout << "\n\n";
+            showExpenseTransaction();
+            std::cout << "  ----------------------------------------------------------------------------------\n";
+            std::cout << "\n";
             std::cout << Color::MAGENTA
                       << "  [INFO] Transaction will be deleted for the entered ID.\n"
-                      << "  [INFO] Pls enter transaction id: "
+                      << "  [INFO] Please enter transaction id:\n  > "
                       << Color::RESET;
             std::string id;
             if (!readId(id)) {
@@ -522,7 +598,7 @@ std::string Menu::clipText(const std::string& text, size_t maxLen) {
 }
 
 void Menu::showRecurringTransaction() const {
-    showWalletVer2();
+    std::cout<<"\n";
     std::cout << Color::BOLD << "  RECURRING TRANSACTIONS :\n" << Color::RESET;
     auto tmp=financeManager.getRecurringTransactions();
     if (tmp.size() == 0) {
@@ -571,13 +647,18 @@ void Menu::showRecurringTransaction() const {
 
 void Menu::showRecurringDashboard() const {
     showHeader();
-    showIncomeSource();
-    showExpenseCategory();
+    // showIncomeSource();
+    // std::cout << "  ----------------------------------------------------------------------------------\n";
+    // std::cout << "\n\n";
+    // showExpenseCategory();
+    // std::cout << "  ----------------------------------------------------------------------------------\n";
+    // std::cout << "\n\n";
     showRecurringTransaction();
     std::cout << "  ----------------------------------------------------------------------------------\n";
+    std::cout << Color::YELLOW << "  NAVIGATION MENU:\n" << Color::RESET;
     std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " Add Recurring Transaction\n";
     std::cout << "  " << Color::GREEN << "[2]" << Color::RESET << " Delete Recurring Transaction\n";
-    std::cout << "  " << Color::GREEN << "[0]" << Color::RESET << " Back to Dashboard\n";
+    std::cout << "  " << Color::RED << "[0]" << Color::RESET << " Back to Dashboard\n";
     std::cout << "  ----------------------------------------------------------------------------------\n";
     std::cout << Color::BOLD << "  Enter your choice: " << Color::RESET;
     return;
@@ -593,14 +674,14 @@ void Menu::runRecurringManager() {
             std::cout << "\n  " << Color::RED << "[ERROR] Please enter a valid integer!" << Color::RESET << "\n";
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "\n  Press Enter to continue...";
+            std::cout <<Color::CYAN<< "\n  Press Enter to continue..."<<Color::RESET;
             std::cin.get();
             continue;
         }
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         handleChoiceRecurring(choiceRecurring, isRunningRecurring);
         if (isRunningRecurring) {
-            std::cout << "\n  Press Enter to continue...";
+            std::cout <<Color::CYAN<< "\n  Press Enter to continue..."<<Color::RESET;
             std::cin.get();
         }
     }
@@ -611,42 +692,65 @@ void Menu::handleChoiceRecurring(int &choiceRecurring, bool& isRunningRecurring)
     std::cout << "\n";
     switch (choiceRecurring) {
         case 1: {
+            clearScreen();
+            showHeader();
+            showIncomeSource();
+            std::cout << "  ----------------------------------------------------------------------------------\n";
+            std::cout << "\n";
+            showExpenseCategory();
+            std::cout << "  ----------------------------------------------------------------------------------\n";
+            std::cout << "\n";
+            showWalletVer3();
+            std::cout<<"\n";
             RecurringType rType{};
-            if (!readRecurringType(rType)) {
-                std::cout << Color::RED << "  [ERROR] Invalid type! Please choose I or E.\n" << Color::RESET;
+            char typeChar{};
+            if (!readRecurringType(typeChar)) {
+                std::cout << Color::RED << "  [ERROR] Invalid type!\n" << Color::RESET;
                 break;
+            }
+            else{
+                if(typeChar == '0'){
+                    std::cout << Color::GREEN << "  Return to Dashboard now!!!" << Color::RESET << "\n";
+                    break;
+                }
+                if (typeChar == 'I') {
+                    rType = RecurringType::INCOME;
+                }
+                if (typeChar == 'E') {
+                    rType = RecurringType::EXPENSE;
+                }
             }
             std::string sourceId, walletId, description;
             long long amount = 0;
             long long dayOfMonth = 1;
             Date startDate, endDate;
             bool hasEndDate = false;
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter source/category ID: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter source/category ID: " << Color::RESET;
             if (!readId(sourceId)) {
                 std::cout << Color::MAGENTA << "  [ERROR] Invalid ID!!!" << Color::RESET << "\n";
                 break;
             }
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter wallet ID: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter wallet ID: " << Color::RESET;
             if (!readId(walletId)) {
                 std::cout << Color::MAGENTA << "  [ERROR] Invalid wallet ID!!!" << Color::RESET << "\n";
                 break;
             }
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter amount: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter amount: " << Color::RESET;
             if (!readBalance(amount) || amount <= 0) {
                 std::cout << Color::MAGENTA << "  [ERROR] Invalid amount!!!" << Color::RESET << "\n";
                 break;
             }
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter day of month (1-31): " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter day of month (1-31): " << Color::RESET;
             if (!readBalance(dayOfMonth) || dayOfMonth < 1 || dayOfMonth > 31) {
                 std::cout << Color::MAGENTA << "  [ERROR] Invalid day of month!!!" << Color::RESET << "\n";
                 break;
             }
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter start date (YYYY-MM-DD): " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter start date (YYYY-MM-DD): " << Color::RESET;
             if (!readSingleDate(startDate)) {
                 std::cout << Color::MAGENTA << "  [ERROR] Invalid start date!!!" << Color::RESET << "\n";
                 break;
             }
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter end date (YYYY-MM-DD or '-' for none): " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter end date (YYYY-MM-DD or '-' for none): " << Color::RESET;
             std::string endDateStr;
             if (!readId(endDateStr)) {
                 std::cout << Color::MAGENTA << "  [ERROR] Invalid end date!!!" << Color::RESET << "\n";
@@ -667,7 +771,7 @@ void Menu::handleChoiceRecurring(int &choiceRecurring, bool& isRunningRecurring)
                 hasEndDate = true;
                 endDate = parsedEnd;
             }
-            std::cout << Color::MAGENTA << "  [INFO] Pls enter description: " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter description: " << Color::RESET;
             if (!readName(description)) {
                 std::cout << Color::MAGENTA << "  [ERROR] Invalid description!!!" << Color::RESET << "\n";
                 break;
@@ -688,9 +792,14 @@ void Menu::handleChoiceRecurring(int &choiceRecurring, bool& isRunningRecurring)
             break;
         }
         case 2: {
+            clearScreen();
+            showHeader();
+            showRecurringTransaction();
+            std::cout << "  ----------------------------------------------------------------------------------\n";
+            std::cout << "\n\n";
             std::cout << Color::MAGENTA
                       << "  [INFO] Recurring transaction will be deleted for the entered ID.\n"
-                      << "  [INFO] Pls enter recurring id: "
+                      << "  [INFO] Please enter recurring id: "
                       << Color::RESET;
             std::string id;
             if (!readId(id)) {
@@ -718,11 +827,13 @@ void Menu::handleChoiceRecurring(int &choiceRecurring, bool& isRunningRecurring)
     return;
 }
 
-static bool readRecurringType(RecurringType& outType) {
+static bool readRecurringType(char& outType) {
     std::cout << Color::MAGENTA
               << "  [INFO] Choose type: \n"
               << "  [I] Income\n"
-              << "  [E] Expense\n  > "
+              << "  [E] Expense\n"
+              << Color::RED
+              << "  [0] Back to Dashboard\n  > "
               << Color::RESET;
     char typeChar{};
     if (!(std::cin >> typeChar)) {
@@ -734,11 +845,15 @@ static bool readRecurringType(RecurringType& outType) {
     typeChar = static_cast<char>(std::toupper(static_cast<unsigned char>(typeChar)));
 
     if (typeChar == 'I') {
-        outType = RecurringType::INCOME;
+        outType = typeChar;
         return true;
     }
     if (typeChar == 'E') {
-        outType = RecurringType::EXPENSE;
+        outType = typeChar;
+        return true;
+    }
+    if (typeChar == '0') {
+        outType = typeChar;
         return true;
     }
     return false;
@@ -767,7 +882,7 @@ void Menu::runStatisticsManager() {
             std::cout << "\n  " << Color::RED << "[ERROR] Please enter a valid integer!" << Color::RESET << "\n";
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "\n  Press Enter to continue...";
+            std::cout <<Color::CYAN<< "\n  Press Enter to continue..."<<Color::RESET;
             std::cin.get();
             continue;
         }
@@ -776,7 +891,7 @@ void Menu::runStatisticsManager() {
         handleChoiceStatistics(choiceStats, isRunningStats);
 
         if (isRunningStats) {
-            std::cout << "\n  Press Enter to continue...";
+            std::cout <<Color::CYAN<< "\n  Press Enter to continue..."<<Color::RESET;
             std::cin.get();
         }
     }
@@ -789,7 +904,7 @@ void Menu::handleChoiceStatistics(int &choiceStats, bool& isRunningStats) {
     switch (choiceStats) {
         case 1: {
             Date startDate, endDate;
-            std::cout<<"  [INFO] Enter start date (YYYY-MM-DD):\n  > ";
+            std::cout<<Color::YELLOW<<"  [INFO] Enter start date (YYYY-MM-DD):\n  > "<<Color::RESET;
             if (!readSingleDate(startDate)) {
                 std::cout << Color::RED << "  [ERROR] Invalid start date!\n" << Color::RESET;
                 break;
@@ -845,7 +960,7 @@ void Menu::handleChoiceStatistics(int &choiceStats, bool& isRunningStats) {
             }
             financeManager.getTimeAndWalletStatistics(startDate,endDate,walletId,totalIncome,totalExpense,netBalance);
             std::cout << "\n  ----------------------------------------------------------------------------------\n";
-            std::cout << "  Wallet        : " << walletId << " -- " << financeManager.getWalletName(walletId) << "\n";
+            std::cout << "  Wallet        : " << financeManager.getWalletName(walletId) << "\n";
             std::cout << "  Period        : " << startDate << " -> " << endDate << "\n";
             std::cout << "  ----------------------------------------------------------------------------------\n";
             std::cout << "  "
@@ -853,9 +968,9 @@ void Menu::handleChoiceStatistics(int &choiceStats, bool& isRunningStats) {
                     << std::left  << std::setw(12) << "Date"
                     << std::left  << std::setw(9)  << "Type"
                     << std::left  << std::setw(29) << "Description"
-                    << std::right << std::setw(20) << "Amount"
+                    << std::right << std::setw(26) << "Amount"
                     << "\n";
-            std::cout << "  ----------------------------------------------------------------------------\n";
+            std::cout << "  ----------------------------------------------------------------------------------\n";
             DynamicArray<Income> in = financeManager.getIncomesByWallet(walletId, startDate, endDate);
             DynamicArray<Expense> ex = financeManager.getExpensesByWallet(walletId, startDate, endDate);
             if (!in.empty() || !ex.empty()) {
@@ -867,7 +982,7 @@ void Menu::handleChoiceStatistics(int &choiceStats, bool& isRunningStats) {
                             << std::left  << std::setw(12) << clipText(tmp.getDate().toString(), 12)
                             << std::left  << std::setw(9)  << "INCOME"
                             << std::left  << std::setw(29) << clipText(tmp.getDescription(), 29)
-                            << std::right << std::setw(20) << clipText(formatMoney(tmp.getAmount()), 20)
+                            << std::right << std::setw(26) << clipText(formatMoney(tmp.getAmount()), 20)
                             << "\n";
                 }
                 for (int i = 0; i < ex.size(); i++) {
@@ -877,16 +992,16 @@ void Menu::handleChoiceStatistics(int &choiceStats, bool& isRunningStats) {
                             << std::left  << std::setw(12) << clipText(tmp.getDate().toString(), 12)
                             << std::left  << std::setw(9)  << "EXPENSE"
                             << std::left  << std::setw(29) << clipText(tmp.getDescription(), 29)
-                            << std::right << std::setw(20) << clipText(formatMoney(tmp.getAmount()), 20)
+                            << std::right << std::setw(26) << clipText(formatMoney(tmp.getAmount()), 20)
                             << "\n";
                 }
             }
-            std::cout << "  ----------------------------------------------------------------------------\n";
-            std::cout << "  Total Income  : " << std::right << std::setw(56) << clipText(formatMoney(totalIncome), 20)  << " VND\n";
-            std::cout << "  Total Expense : " << std::right << std::setw(56) << clipText(formatMoney(totalExpense), 20) << " VND\n";
-            std::cout << "  ----------------------------------------------------------------------------\n";
-            std::cout << "  Net Balance   : " << std::right << std::setw(56) << clipText(formatMoney(netBalance), 20)   << " VND\n";
-            std::cout << "  ----------------------------------------------------------------------------\n";
+            std::cout << "  ----------------------------------------------------------------------------------\n";
+            std::cout << "  Total Income  : " << std::right << std::setw(62) << clipText(formatMoney(totalIncome), 20)  << " VND\n";
+            std::cout << "  Total Expense : " << std::right << std::setw(62) << clipText(formatMoney(totalExpense), 20) << " VND\n";
+            std::cout << "  ----------------------------------------------------------------------------------\n";
+            std::cout << "  Net Balance   : " << std::right << std::setw(62) << clipText(formatMoney(netBalance), 20)   << " VND\n";
+            std::cout << "  ----------------------------------------------------------------------------------\n";
             break;
         }
         case 3:{
@@ -1167,3 +1282,4 @@ static bool readSingleDate(Date& outDate) {
     outDate = tmp;
     return true;
 }
+
