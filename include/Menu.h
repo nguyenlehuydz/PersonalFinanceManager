@@ -45,6 +45,7 @@ private:
 
     void showWallet()const;
     void showWalletVer2()const;
+    void showWalletVer3()const;
     void runWalletManager();
     void showWalletDashboard()const;
     void handleChoiceWallet(int &choiceWalletManager, bool &isRunningWalletManager);
