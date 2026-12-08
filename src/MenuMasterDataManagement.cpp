@@ -125,14 +125,14 @@ void Menu::runIncomeSourceManager(){
             std::cout << "\n  " << Color::RED << "[ERROR] Please enter a valid integer!" << Color::RESET << "\n";
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "\n  Press Enter to continue...";
+            std::cout <<Color::CYAN<< "\n  Press Enter to continue..."<<Color::RESET;
             std::cin.get();
             continue;
         }
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         handleChoiceIncomeSource(choiceIncomeSource, isRunningIncomeSource);
         if (isRunningIncomeSource) {
-            std::cout << "\n  Press Enter to continue...";
+            std::cout <<Color::CYAN<< "\n  Press Enter to continue..."<<Color::RESET;
             std::cin.get();
         }
     }
