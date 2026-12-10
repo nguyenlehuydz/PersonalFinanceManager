@@ -17,7 +17,7 @@ static bool readNonEmptyLine(std::string& out);
 static bool readId(std::string& id);
 static bool readName(std::string& name);
 static bool readBalance(long long& balance);
-
+static std::string changeDayToString(int x);
 
 Menu::Menu(FinanceManager& manager) : financeManager(manager) {}
 
@@ -645,7 +645,7 @@ void Menu::showRecurringTransaction() const {
                     << std::left  << std::setw(9)  << clipText(srcid, 9)
                     << std::left  << std::setw(12) << clipText(srcname, 12)
                     << std::left  << std::setw(9)  << clipText(financeManager.getWalletName(r.getWalletId()), 9)
-                    << std::left  << std::setw(5)  << r.getDayOfMonth()
+                    << std::left  << std::setw(5)  << clipText(changeDayToString(r.getDayOfMonth()),5)
                     << std::left  << std::setw(12) << clipText(startStr, 12)
                     << std::left  << std::setw(11) << clipText(endStr, 10)
                     << std::left  << std::setw(7)  << clipText(r.getDescription(), 7)
@@ -1303,3 +1303,15 @@ static bool readSingleDate(Date& outDate) {
     return true;
 }
 
+static std::string changeDayToString(int x){
+    std::string res="";
+    if(x<10){
+        res+="0";
+        res+=char('0'+x);
+    }
+    else{
+        res+=char('0'+x/10);
+        res+=char('0'+x%10);
+    }
+    return res;
+}
