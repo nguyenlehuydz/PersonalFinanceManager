@@ -27,6 +27,7 @@ private:
     char txViewMode{'I'};
     void clearScreen() const;
     void showHeader()const;
+    void showHeaderRecurring()const;
     void showDashboard()const;
     void handleChoice(int &choice, bool &isRunning);
     
