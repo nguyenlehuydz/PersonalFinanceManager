@@ -46,7 +46,7 @@ void Menu::showIncomeSourceDashboard()const{
     std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " Add Income Source\n";
     std::cout << "  " << Color::GREEN << "[2]" << Color::RESET << " Edit Income Source\n";
     std::cout << "  " << Color::GREEN << "[3]" << Color::RESET << " Delete Income Source\n";
-    std::cout << "  " << Color::RED << "[0]" << Color::RESET << " Back to Dashboard\n";
+    std::cout << "  " << Color::PINK << "[0]" << Color::RESET << " Back to Dashboard\n";
     std::cout << "  ----------------------------------------------------------------------------------\n";
     std::cout << Color::BOLD << "  Enter your choice: " << Color::RESET;
     return;
@@ -69,7 +69,7 @@ void Menu::handleChoiceIncomeSource(int &choiceIncomeSource, bool &isRunningInco
                 break;
             }
             if(financeManager.addIncomeSource(id,name))std::cout << Color::MAGENTA << " SAVED!!! " << Color::RESET << "\n";
-            else std::cout << Color::MAGENTA << "  [ERROR]Can not save!!! " << Color::RESET << "\n";
+            else std::cout << Color::RED << "  [ERROR]Can not save!!! " << Color::RESET << "\n";
             break;
         }
         case 2:{
@@ -87,7 +87,7 @@ void Menu::handleChoiceIncomeSource(int &choiceIncomeSource, bool &isRunningInco
                 break;
             }
             if(financeManager.editIncomeSource(id,name))std::cout << Color::MAGENTA << " SAVED!!! " << Color::RESET << "\n";
-            else std::cout << Color::MAGENTA << " [ERROR]Id was not found!!!" << Color::RESET << "\n";
+            else std::cout << Color::RED << " [ERROR] Id was not found!!!" << Color::RESET << "\n";
             break;
         }
         case 3:{
@@ -99,7 +99,7 @@ void Menu::handleChoiceIncomeSource(int &choiceIncomeSource, bool &isRunningInco
                 break;
             }
             if(financeManager.deleteIncomeSource(id))std::cout << Color::MAGENTA << " SAVED!!! " << Color::RESET << "\n";
-            else std::cout << Color::MAGENTA << " [ERROR]Id was not found!!!" << Color::RESET << "\n";
+            else std::cout << Color::RED << " [ERROR] Id was not found!!!" << Color::RESET << "\n";
             break;
         }
         case 0:{
@@ -169,7 +169,7 @@ void Menu::showExpenseCategoryDashboard()const{
     std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " Add Expense Category\n";
     std::cout << "  " << Color::GREEN << "[2]" << Color::RESET << " Edit Expense Category\n";
     std::cout << "  " << Color::GREEN << "[3]" << Color::RESET << " Delete Expense Category\n";
-    std::cout << "  " << Color::RED << "[0]" << Color::RESET << " Back to Dashboard\n";
+    std::cout << "  " << Color::PINK << "[0]" << Color::RESET << " Back to Dashboard\n";
     std::cout << "  ----------------------------------------------------------------------------------\n";
     std::cout << Color::BOLD << "  Enter your choice: " << Color::RESET;
     return;
@@ -191,7 +191,7 @@ void Menu::handleChoiceExpenseCategory(int &choiceExpenseCategory, bool &isRunni
                 break;
             }
             if(financeManager.addExpenseCategory(id,name))std::cout << Color::MAGENTA << " SAVED!!! " << Color::RESET << "\n";
-            else std::cout << Color::MAGENTA << "  [ERROR]Can not save!!! " << Color::RESET << "\n";
+            else std::cout << Color::RED << "  [ERROR] Can not save!!! " << Color::RESET << "\n";
             break;
         }
         case 2:{
@@ -209,7 +209,7 @@ void Menu::handleChoiceExpenseCategory(int &choiceExpenseCategory, bool &isRunni
                 break;
             }
             if(financeManager.editExpenseCategory(id,name))std::cout << Color::MAGENTA << " SAVED!!! " << Color::RESET << "\n";
-            else std::cout << Color::MAGENTA << " [ERROR]Id was not found!!!" << Color::RESET << "\n";
+            else std::cout << Color::RED << " [ERROR] Id was not found!!!" << Color::RESET << "\n";
             break;
         }
         case 3:{
@@ -221,7 +221,7 @@ void Menu::handleChoiceExpenseCategory(int &choiceExpenseCategory, bool &isRunni
                 break;
             }
             if(financeManager.deleteExpenseCategory(id))std::cout << Color::MAGENTA << " SAVED!!! " << Color::RESET << "\n";
-            else std::cout << Color::MAGENTA << " [ERROR]Id was not found!!!" << Color::RESET << "\n";
+            else std::cout << Color::RED << " [ERROR] Id was not found!!!" << Color::RESET << "\n";
             break;
         }
         case 0:{
@@ -269,7 +269,7 @@ void Menu::showMasterManagementDashboard()const {
     std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " Wallet Management\n";
     std::cout << "  " << Color::GREEN << "[2]" << Color::RESET << " Income Source Management\n";
     std::cout << "  " << Color::GREEN << "[3]" << Color::RESET << " Expense Category Management\n";
-    std::cout << "  " << Color::RED << "[0]" << Color::RESET << " Back to Dashboard\n";
+    std::cout << "  " << Color::PINK << "[0]" << Color::RESET << " Back to Dashboard\n";
     std::cout << "  ----------------------------------------------------------------------------------\n";
     std::cout << Color::BOLD << "  Enter your choice: " << Color::RESET;
     return;

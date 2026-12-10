@@ -11,6 +11,7 @@ namespace Color {
     const std::string YELLOW = "\033[33m";
     const std::string RED = "\033[31m";
     const std::string MAGENTA = "\033[35m";
+    const std::string PINK = "\033[95m";
 }
 
 class Menu{
