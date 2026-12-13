@@ -55,6 +55,7 @@ private:
     
     void showIncomeTransaction()const;
     void showExpenseTransaction()const;
+    void showTransaction() const ;
     void runTransactionManager();
     void showTransactionDashboard()const;
     void handleChoiceTransaction(int &choiceTransactionManager, bool &isRunningTransactionManager);
