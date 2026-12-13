@@ -104,10 +104,14 @@ class FinanceManager {
 
         // Recurring Management
         const DynamicArray<RecurringTransaction> &getRecurringTransactions() const;
+        const RecurringTransaction* findRecurringTransaction(const std::string &id) const;
         bool addRecurringTransaction(RecurringType type, const std::string &sourceId, long long amount, 
                                              const std::string &walletId, const std::string &description, const Date &startDate,
                                              bool hasEndDate, const Date &endDate, int dayOfMonth);
         bool deleteRecurringTransaction(const std::string &id);
+        bool editRecurringTransaction(const std::string &id, RecurringType type, const std::string &sourceId, long long amount, 
+                                    const std::string &walletId, const std::string &description, const Date &st, bool hasEndDate, 
+                                    const Date &ed, int day);
         int checkAndProcessRecurring(const Date &curDate);
 
         // Balance Calculations
