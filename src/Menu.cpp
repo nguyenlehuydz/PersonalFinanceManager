@@ -320,25 +320,25 @@ void Menu::showIncomeTransaction() const {
     }
     else{
         std::cout << "  "
-                << std::left  << std::setw(5)  << "STT"
-                << std::left  << std::setw(11) << "Date"
+                << std::left  << std::setw(6)  << "STT"
+                << std::left  << std::setw(13) << "Date"
                 << std::left  << std::setw(10)  << "ID"
                 << std::left  << std::setw(16)  << "Source"
-                << std::left  << std::setw(13)  << "Wallet"
-                << std::left  << std::setw(11) << "Description"
-                << std::right << std::setw(13) << "Amount"
+                << std::left  << std::setw(11)  << "Wallet"
+                << std::left  << std::setw(10) << "Description"
+                << std::right << std::setw(15) << "Amount"
                 << "\n";
         std::cout << "  ----------------------------------------------------------------------------------\n";
         for(int i=0;i<tmpincome.size();i++){
             const auto& t = tmpincome[i];  
             std::cout << "  "
-                      << std::left  << std::setw(5)  << ("[" + std::to_string(i + 1) + "]")
-                      << std::left  << std::setw(11) << clipText(t.getDate().toString(),11)
+                      << std::left  << std::setw(6)  << ("[" + std::to_string(i + 1) + "]")
+                      << std::left  << std::setw(13) << clipText(t.getDate().toString(),13)
                       << std::left  << std::setw(10)  << clipText(t.getId(),10)
                       << std::left  << std::setw(16)  << clipText(financeManager.getIncomeSourceName(t.getSourceId()),16)
-                      << std::left  << std::setw(13)  << clipText(financeManager.getWalletName(t.getWalletId()),13)
-                      << std::left  << std::setw(11) << clipText(t.getDescription(),11)
-                      << std::right << std::setw(16) << clipText(formatMoney(t.getAmount()),16)
+                      << std::left  << std::setw(11)  << clipText(financeManager.getWalletName(t.getWalletId()),11)
+                      << std::left  << std::setw(10) << clipText(t.getDescription(),10)
+                      << Color::GREEN<< std::right << std::setw(16) << clipText(formatMoney(t.getAmount()),16)<<Color::RESET
                       << "\n";
         }
     }
@@ -353,26 +353,73 @@ void Menu::showExpenseTransaction() const {
     }
     else{
         std::cout << "  "
-                  << std::left  << std::setw(5)  << "STT"
-                  << std::left  << std::setw(11) << "Date"
+                  << std::left  << std::setw(6)  << "STT"
+                  << std::left  << std::setw(13) << "Date"
                   << std::left  << std::setw(10)  << "ID"
                   << std::left  << std::setw(16)  << "Category"
-                  << std::left  << std::setw(13)  << "Wallet"
-                  << std::left  << std::setw(11) << "Description"
-                  << std::right << std::setw(13) << "Amount"
+                  << std::left  << std::setw(11)  << "Wallet"
+                  << std::left  << std::setw(10) << "Description"
+                  << std::right << std::setw(15) << "Amount"
                   << "\n";
         std::cout << "  ----------------------------------------------------------------------------------\n";
         for (int i = 0; i < tmpexpense.size(); i++) {
             const auto& t = tmpexpense[i];
             std::cout << "  "
-                      << std::left  << std::setw(5)  << ("[" + std::to_string(i + 1) + "]")
-                      << std::left  << std::setw(11) << clipText(t.getDate().toString(), 11)
+                      << std::left  << std::setw(6)  << ("[" + std::to_string(i + 1) + "]")
+                      << std::left  << std::setw(13) << clipText(t.getDate().toString(), 13)
                       << std::left  << std::setw(10)  << clipText(t.getId(), 10)
                       << std::left  << std::setw(16)  << clipText(financeManager.getExpenseCategoryName(t.getCategoryId()),16)
-                      << std::left  << std::setw(13)  << clipText(financeManager.getWalletName(t.getWalletId()), 13)
-                      << std::left  << std::setw(11) << clipText(t.getDescription(), 11)
-                      << std::right << std::setw(16) << clipText(formatMoney(t.getAmount()), 16)
+                      << std::left  << std::setw(11)  << clipText(financeManager.getWalletName(t.getWalletId()), 11)
+                      << std::left  << std::setw(10) << clipText(t.getDescription(), 10)
+                      <<Color::CYAN<< std::right << std::setw(16) << clipText(formatMoney(t.getAmount()), 16)<<Color::RESET
                       << "\n";
+        }
+    }
+    return;
+}
+
+void Menu::showTransaction() const {
+    std::cout << Color::BOLD << "  TRANSACTION:\n" << Color::RESET;
+    auto tmp=financeManager.getAllTransactions();
+    if (tmp.size() == 0) {
+        std::cout << "    (No transaction is added)\n";
+    }
+    else {
+        std::cout << "  "
+          << std::left  << std::setw(6)  << "STT"
+          << std::left  << std::setw(10)  << "Type"
+          << std::left  << std::setw(10)  << "ID"
+          << std::left  << std::setw(13)  << "Src/Ctg"
+          << std::left  << std::setw(10)  << "Wallet"
+          << std::left  << std::setw(13)  << "Date"
+          << std::left  << std::setw(16)  << "Description"
+          << std::right << std::setw(15) << "Amount"
+          
+          << "\n";
+        std::cout << "  ---------------------------------------------------------------------------------------------\n";
+
+        for (int i = 0; i < tmp.size(); i++) {
+            const auto& r = tmp[i];
+            std::string typeStr = r.type;
+            std::string srcid = r.id;
+            std::string srcname = r.sourceName;
+            std::string date = r.date.toString();
+            long long absAmount = r.amount;
+            std::cout << "  "
+                    << std::left  << std::setw(6)  << ("[" + std::to_string(i + 1) + "]")
+                    << std::left  << std::setw(10)  << clipText(typeStr, 10)
+                    << std::left  << std::setw(10)  << clipText(srcid, 10)
+                    << std::left  << std::setw(13) << clipText(srcname, 13)
+                    << std::left  << std::setw(10)  << clipText(r.walletName, 10)
+                    << std::left  << std::setw(13) << clipText(date, 13)
+                    << std::left  << std::setw(16)  << clipText(r.description, 16);
+                    if(typeStr=="INCOME"){
+                        std::cout<<Color::GREEN<< std::right << std::setw(15) << clipText(formatMoney(absAmount), 15)<<Color::RESET;
+                    }
+                    else  if(typeStr=="EXPENSE"){
+                        std::cout<<Color::CYAN<< std::right << std::setw(15) << clipText(formatMoney(absAmount), 15)<<Color::RESET;
+                    }
+                    std::cout<< "\n";
         }
     }
     return;
@@ -397,7 +444,7 @@ void Menu::showTransactionDashboard()const {
     //     std::cout << "\n";
     //     showExpenseTransaction();
     // }
-    std::cout << Color::BOLD << "  NAVIGATION MENU:\n" << Color::RESET;
+    std::cout << Color::YELLOW << "  NAVIGATION MENU:\n" << Color::RESET;
     std::cout << "  ----------------------------------------------------------------------------------\n";
     std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " View (Income / Expense / All)\n";
     std::cout << "  " << Color::GREEN << "[2]" << Color::RESET << " Add Transaction\n";
@@ -452,17 +499,21 @@ void Menu::handleChoiceTransaction(int &choiceTransactionManager, bool& isRunnin
                 txViewMode = mode;
                 if (txViewMode == 'I') {
                     showIncomeTransaction();
+                    std::cout << "  ----------------------------------------------------------------------------------\n";
                 } else if (txViewMode == 'E') {
                     showExpenseTransaction();
+                    std::cout << "  ----------------------------------------------------------------------------------\n";
                 } else {
-                    showIncomeTransaction();
+                    clearScreen();
+                    showHeaderRecurring();
+                    showTransaction();
                     std::cout << "\n\n";
-                    showExpenseTransaction();
+                    std::cout << "  ---------------------------------------------------------------------------------------------\n";
                 }
             } else {
                 std::cout << Color::RED << "  [ERROR] Invalid view mode!\n" << Color::RESET;
+                std::cout << "  ----------------------------------------------------------------------------------\n";
             }
-            std::cout << "  ----------------------------------------------------------------------------------\n";
             break;
         }
         case 2: {
@@ -565,6 +616,7 @@ void Menu::handleChoiceTransaction(int &choiceTransactionManager, bool& isRunnin
         }
         case 3: {
             clearScreen();
+            showHeader();
             showIncomeTransaction();
             std::cout << "\n\n";
             showExpenseTransaction();
@@ -648,9 +700,14 @@ void Menu::showRecurringTransaction() const {
                     << std::left  << std::setw(5)  << clipText(changeDayToString(r.getDayOfMonth()),5)
                     << std::left  << std::setw(12) << clipText(startStr, 12)
                     << std::left  << std::setw(11) << clipText(endStr, 10)
-                    << std::left  << std::setw(7)  << clipText(r.getDescription(), 7)
-                    << std::right << std::setw(15) << clipText(formatMoney(absAmount), 15)
-                    << "\n";
+                    << std::left  << std::setw(7)  << clipText(r.getDescription(), 7);
+                    if(typeStr=="INCOME"){
+                        std::cout<<Color::GREEN<< std::right << std::setw(15) << clipText(formatMoney(absAmount), 15)<<Color::RESET;
+                    }
+                    else  if(typeStr=="EXPENSE"){
+                        std::cout<<Color::CYAN<< std::right << std::setw(15) << clipText(formatMoney(absAmount), 15)<<Color::RESET;
+                    }
+                    std::cout<< "\n";
         }
     }
     return;
@@ -669,6 +726,7 @@ void Menu::showRecurringDashboard() const {
     std::cout << Color::YELLOW << "  NAVIGATION MENU:\n" << Color::RESET;
     std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " Add Recurring Transaction\n";
     std::cout << "  " << Color::GREEN << "[2]" << Color::RESET << " Delete Recurring Transaction\n";
+    std::cout << "  " << Color::GREEN << "[3]" << Color::RESET << " Edit Recurring Transaction\n";
     std::cout << "  " << Color::PINK << "[0]" << Color::RESET << " Back to Dashboard\n";
     std::cout << "  ---------------------------------------------------------------------------------------------\n";
     std::cout << Color::BOLD << "  Enter your choice: " << Color::RESET;
@@ -813,7 +871,7 @@ void Menu::handleChoiceRecurring(int &choiceRecurring, bool& isRunningRecurring)
         }
         case 2: {
             clearScreen();
-            showHeader();
+            showHeaderRecurring();
             showRecurringTransaction();
             std::cout << "  ---------------------------------------------------------------------------------------------\n";
             std::cout << "\n\n";
@@ -834,13 +892,36 @@ void Menu::handleChoiceRecurring(int &choiceRecurring, bool& isRunningRecurring)
             }
             break;
         }
+        case 3: {
+            clearScreen();
+            showHeaderRecurring();
+            showRecurringTransaction();
+            std::cout << "  ---------------------------------------------------------------------------------------------\n";
+            std::cout << "\n\n";
+            std::cout << Color::MAGENTA
+                      << "  [INFO] Recurring transaction will be edited for the entered ID.\n"
+                      << "  [INFO] Please enter recurring id: "
+                      << Color::RESET;
+            std::string id;
+            if (!readId(id)) {
+                std::cout << Color::MAGENTA << "  [ERROR] Invalid ID!!!" << Color::RESET << "\n";
+                break;
+            }
+            
+            if (financeManager.deleteRecurringTransaction(id)) {
+                std::cout << Color::GREEN << " SAVED!!!\n" << Color::RESET;
+            } else {
+                std::cout << Color::RED << "  [ERROR] ID was not found!!!\n" << Color::RESET;
+            }
+            break;
+        }
         case 0:{
             std::cout << Color::GREEN << "  Return to Dashboard now!!!" << Color::RESET << "\n";
             isRunningRecurring = false;
             break;
         }
         default:{
-            std::cout << Color::RED << "  [ERROR] Invalid choice! Please select a number from 0 to 2." << Color::RESET << "\n";
+            std::cout << Color::RED << "  [ERROR] Invalid choice! Please select a number from 0 to 3." << Color::RESET << "\n";
             break;
         }
     }
@@ -881,6 +962,7 @@ static bool readRecurringType(char& outType) {
 
 void Menu::showStatisticsDashboard() const {
     showHeader();
+     std::cout << Color::YELLOW << "  NAVIGATION MENU:\n" << Color::RESET;
     std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " Time-based Statistics (From Date A to Date B)\n";
     std::cout << "  " << Color::GREEN << "[2]" << Color::RESET << " Time & Wallet-based Statistics\n";
     std::cout << "  " << Color::GREEN << "[3]" << Color::RESET << " Annual Income/Expense Overview\n";
