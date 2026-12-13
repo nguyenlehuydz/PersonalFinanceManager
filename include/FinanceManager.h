@@ -27,6 +27,18 @@ struct YearSummary {
     long long netBalance;
 };
 
+struct TransactionRecord {
+    std::string id;
+    Date date;
+    std::string type;
+    std::string sourceId;
+    std::string sourceName;
+    std::string walletId;
+    std::string walletName;
+    long long amount;
+    std::string description;
+};
+
 class FinanceManager {
     private:
         DynamicArray<Wallet> wallets;
@@ -76,6 +88,9 @@ class FinanceManager {
         bool editExpenseCategory(const std::string &id, const std::string &newName);
         bool deleteExpenseCategory(const std::string &id);
         std::string getExpenseCategoryName(const std::string &id) const;
+
+        // Combined Transactions
+        DynamicArray<TransactionRecord> getAllTransactions() const;
 
         // Incomes  
         const DynamicArray<Income> &getIncomes() const;
