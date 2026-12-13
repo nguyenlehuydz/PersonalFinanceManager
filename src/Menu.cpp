@@ -19,6 +19,43 @@ static bool readName(std::string& name);
 static bool readBalance(long long& balance);
 static std::string changeDayToString(int x);
 
+namespace {
+
+bool askEditOrKeep(const std::string& label, const std::string& curVal) {
+    while (true) {
+        std::cout << Color::YELLOW << "  " << label << " (Current: " << Color::BOLD << curVal
+                  << Color::RESET << Color::YELLOW << "):\n" << Color::RESET
+                  << "  " << Color::GREEN << "[1]" << Color::RESET << " Edit\n"
+                  << "  " << Color::RED   << "[0]" << Color::RESET << " Keep\n"
+                  << Color::BOLD << "  Enter your choice: " << Color::RESET;
+        int opt{};
+        if (!(std::cin >> opt)) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cout << Color::RED << "  [ERROR] Please enter 1 or 0!\n\n" << Color::RESET;
+            continue;
+        }
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        if (opt == 1 || opt == 0) return opt == 1;
+        std::cout << Color::RED << "  [ERROR] Invalid choice!\n\n" << Color::RESET;
+    }
+}
+
+template <typename T, typename ReadFn, typename ValidFn>
+bool promptField(const std::string& msg, const std::string& errMsg,
+                 T& out, ReadFn readFn, ValidFn isValid) {
+    std::cout << Color::MAGENTA << "  " << msg << Color::RESET;
+    T val{};
+    if (!readFn(val) || !isValid(val)) {
+        std::cout << Color::RED << "  " << errMsg << "\n" << Color::RESET;
+        return false;
+    }
+    out = val;
+    return true;
+}
+
+}
+
 Menu::Menu(FinanceManager& manager) : financeManager(manager) {}
 
 void Menu::clearScreen() const {
@@ -907,11 +944,119 @@ void Menu::handleChoiceRecurring(int &choiceRecurring, bool& isRunningRecurring)
                 std::cout << Color::MAGENTA << "  [ERROR] Invalid ID!!!" << Color::RESET << "\n";
                 break;
             }
-            
-            if (financeManager.deleteRecurringTransaction(id)) {
-                std::cout << Color::GREEN << " SAVED!!!\n" << Color::RESET;
+            auto tmp=financeManager.findRecurringTransaction(id);
+            if(tmp==nullptr){
+                std::cout << Color::MAGENTA << "  [ERROR] Invalid ID!!!" << Color::RESET << "\n";
+                break;
+            }
+            RecurringType rType  = tmp->getType();
+            std::string sourceId = tmp->getSourceOrCategoryId();
+            long long amount     = tmp->getAmount();
+            std::string walletId = tmp->getWalletId();
+            std::string desc     = tmp->getDescription();
+            Date startDate       = tmp->getStartDate();
+            bool hasEndDate      = tmp->hasEndDate();
+            Date endDate         = tmp->getEndDate();
+            long long dayOfMonth = tmp->getDayOfMonth();
+
+            bool typeChanged = false;
+            if (askEditOrKeep("Type", (rType == RecurringType::INCOME) ? "INCOME" : "EXPENSE")) {
+                rType = (rType == RecurringType::INCOME) ? RecurringType::EXPENSE : RecurringType::INCOME;
+                typeChanged = true;
+            }
+
+            bool isIncome = (rType == RecurringType::INCOME);
+            clearScreen();
+            showHeader();
+            if (isIncome) {
+                showIncomeSource();
             } else {
-                std::cout << Color::RED << "  [ERROR] ID was not found!!!\n" << Color::RESET;
+                showExpenseCategory();
+            }
+            std::cout << "  ----------------------------------------------------------------------------------\n\n";
+            showWalletVer3();
+            std::cout << "\n";
+            std::string idLabel     = isIncome ? "Source ID" : "Category ID";
+            std::string idPrompt    = isIncome ? "[INFO] Please enter source ID: " : "[INFO] Please enter category ID: ";
+            std::string idFmtErr    = isIncome ? "[ERROR] Invalid source ID!!!" : "[ERROR] Invalid category ID!!!";
+            std::string idNotFndErr = isIncome ? "[ERROR] Source ID not found!!!" : "[ERROR] Category ID not found!!!";
+
+            bool needInputSrcOrCat = typeChanged || askEditOrKeep(idLabel, sourceId);
+            if (needInputSrcOrCat) {
+                std::string newId;
+                if (!promptField(idPrompt, idFmtErr, newId, readId, [](const std::string&) { return true; })) {
+                    break;
+                }
+                bool exists = isIncome
+                    ? (financeManager.findIncomeSource(newId) != nullptr)
+                    : (financeManager.findExpenseCategory(newId) != nullptr);
+                if (!exists) {
+                    std::cout << Color::RED << "  " << idNotFndErr << "\n" << Color::RESET;
+                    break;
+                }
+                sourceId = newId;
+            }
+            if (askEditOrKeep("Wallet ID", walletId)) {
+                std::string newWallet;
+                if (!promptField("[INFO] Please enter wallet ID: ", "[ERROR] Invalid wallet ID!!!",
+                                 newWallet, readId, [](const std::string&) { return true; })) {
+                    break;
+                }
+                if (financeManager.findWallet(newWallet) == nullptr) {
+                    std::cout << Color::RED << "  [ERROR] Wallet ID not found!!!\n" << Color::RESET;
+                    break;
+                }
+                walletId = newWallet;
+            }
+
+            if (askEditOrKeep("Amount", formatMoney(amount)) &&
+                !promptField("[INFO] Please enter amount: ", "[ERROR] Invalid amount!!!",
+                             amount, readBalance, [](long long v) { return v > 0; })) break;
+
+            if (askEditOrKeep("Day of month (1-31)", std::to_string(dayOfMonth)) &&
+                !promptField("[INFO] Please enter day of month (1-31): ", "[ERROR] Invalid day of month!!!",
+                             dayOfMonth, readBalance, [](long long d) { return d >= 1 && d <= 31; })) break;
+
+            if (askEditOrKeep("Start date", startDate.toString()) &&
+                !promptField("[INFO] Please enter start date (YYYY-MM-DD): ", "[ERROR] Invalid start date!!!",
+                             startDate, readSingleDate, [](const Date&) { return true; })) break;
+
+            if (askEditOrKeep("End date", hasEndDate ? endDate.toString() : "-")) {
+                std::string endStr;
+                if (!promptField("[INFO] Please enter end date (YYYY-MM-DD or '-' for none): ", "[ERROR] Invalid end date!!!",
+                                 endStr, readId, [](const std::string&) { return true; })) break;
+
+                if (endStr == "-") {
+                    hasEndDate = false;
+                } else {
+                    Date parsedEnd = Date::fromString(endStr);
+                    if (parsedEnd.toString() != endStr) {
+                        std::cout << Color::RED << "  [ERROR] Invalid end date!!!\n" << Color::RESET;
+                        break;
+                    }
+                    if (parsedEnd < startDate) {
+                        std::cout << Color::RED << "  [ERROR] End date should not be earlier than start date!!!\n" << Color::RESET;
+                        break;
+                    }
+                    hasEndDate = true;
+                    endDate = parsedEnd;
+                }
+            }
+
+            if (hasEndDate && endDate < startDate) {
+                std::cout << Color::RED << "  [ERROR] End date should not be earlier than start date!!!" << Color::RESET << "\n";
+                break;
+            }
+
+            if (askEditOrKeep("Description", desc) &&
+                !promptField("[INFO] Please enter description: ", "[ERROR] Invalid description!!!",
+                             desc, readName, [](const std::string&) { return true; })) break;
+
+            if (financeManager.editRecurringTransaction(
+                    id, rType, sourceId, amount, walletId, desc, startDate, hasEndDate, endDate, static_cast<int>(dayOfMonth))) {
+                std::cout << Color::GREEN << "  SAVED!!!\n" << Color::RESET;
+            } else {
+                std::cout << Color::RED << "  [ERROR] Can not update recurring transaction!\n" << Color::RESET;
             }
             break;
         }
