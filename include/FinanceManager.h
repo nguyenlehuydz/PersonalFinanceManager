@@ -91,6 +91,7 @@ class FinanceManager {
 
         // Combined Transactions
         DynamicArray<TransactionRecord> getAllTransactions() const;
+        DynamicArray<TransactionRecord> getTransactionByDate(const Date &d) const;
 
         // Incomes  
         const DynamicArray<Income> &getIncomes() const;
