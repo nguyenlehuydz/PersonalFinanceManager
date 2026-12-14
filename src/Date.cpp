@@ -45,7 +45,7 @@ Date::Date() {
 
 Date::Date(int y, int m, int d) {
     if (!setDate(y, m, d)) {
-        *this=today(); // Set current system date if invalid date
+        *this=today();
     }
 }
 
@@ -56,8 +56,8 @@ Date Date::getDate() const {return *this;}
 
 std::string Date::toString() const {
     std::stringstream ss;
-    ss << std::setw(4) << std::setfill('0') << year << "-" 
-       << std::setw(2) << std::setfill('0') << month << "-" << std::setw(2) << std::setfill('0') << day;
+    ss << std::setw(2) << std::setfill('0') << day << "-" 
+       << std::setw(2) << std::setfill('0') << month << "-" << std::setw(4) << std::setfill('0') << year;
     return ss.str();
 }
 
@@ -65,7 +65,7 @@ Date Date::fromString(const std::string& dateStr) {
     int d, m, y;
     char dash1, dash2;
     std::stringstream ss(dateStr);
-    if (ss >> y >> dash1 >> m >> dash2 >> d && dash1 == '-' && dash2 == '-') {
+    if (ss >> d >> dash1 >> m >> dash2 >> y && dash1 == '-' && dash2 == '-') {
         Date temp;
         if (temp.setDate(y, m, d)) {
             return temp;
