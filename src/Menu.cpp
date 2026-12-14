@@ -297,7 +297,7 @@ void Menu::handleChoiceWallet(int &choiceWalletManager, bool &isRunningWalletMan
                 std::cout << Color::MAGENTA << "  [ERROR] Invalid balance!!!" << Color::RESET << "\n";
                 break;
             }
-            if(financeManager.addWallet(id,name,balance))std::cout << Color::MAGENTA << " SAVED!!! " << Color::RESET << "\n";
+            if(financeManager.addWallet(id,name,balance))std::cout << Color::MAGENTA << "  SAVED!!! " << Color::RESET << "\n";
             else std::cout << Color::RED << "  [ERROR] Can not save!!! " << Color::RESET << "\n";
             break;
         }
@@ -334,7 +334,7 @@ void Menu::handleChoiceWallet(int &choiceWalletManager, bool &isRunningWalletMan
                 !promptField("[INFO] Please enter balance: ", "[ERROR] Invalid balance!!!",
                              amount, readBalance, [](long long v) { return v > 0; })) break;
 
-            if(financeManager.editWallet(id,name,amount))std::cout << Color::MAGENTA << " SAVED!!! " << Color::RESET << "\n";
+            if(financeManager.editWallet(id,name,amount))std::cout << Color::MAGENTA << "  SAVED!!! " << Color::RESET << "\n";
             else std::cout << Color::RED << "  [ERROR] Id was not found!!!" << Color::RESET << "\n";
             break;
         }
@@ -346,7 +346,7 @@ void Menu::handleChoiceWallet(int &choiceWalletManager, bool &isRunningWalletMan
                 std::cout << Color::RED << "  [ERROR] Invalid ID!!!" << Color::RESET << "\n";
                 break;
             }
-            if(financeManager.deleteWallet(id))std::cout << Color::MAGENTA << " SAVED!!! " << Color::RESET << "\n";
+            if(financeManager.deleteWallet(id))std::cout << Color::MAGENTA << "  SAVED!!! " << Color::RESET << "\n";
             else std::cout << Color::RED << "  [ERROR] Id was not found!!!" << Color::RESET << "\n";
             break;
         }
@@ -937,7 +937,7 @@ void Menu::handleChoiceRecurring(int &choiceRecurring, bool& isRunningRecurring)
             }
 
             if (financeManager.deleteRecurringTransaction(id)) {
-                std::cout << Color::GREEN << " SAVED!!!\n" << Color::RESET;
+                std::cout << Color::GREEN << "  SAVED!!!\n" << Color::RESET;
             } else {
                 std::cout << Color::RED << "  [ERROR] ID was not found!!!\n" << Color::RESET;
             }
