@@ -578,7 +578,7 @@ void Menu::handleViewMode() {
 
         Date filterDate;
         if (opt >= 1 && opt <= 3) {
-            std::cout << Color::MAGENTA << "  [INFO] Please enter date (YYYY-MM-DD): " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter date (DD-MM-YYYY): " << Color::RESET;
             if (!readSingleDate(filterDate)) {
                 std::cout << Color::RED << "  [ERROR] Invalid date format!!!\n" << Color::RESET;
                 std::cout <<Color::CYAN<< "\n  Press Enter to continue..."<<Color::RESET;
@@ -710,7 +710,7 @@ void Menu::handleViewMode() {
                 std::cout << "  ---------------------------------------------------------------------------------------------\n";
                 break;
         }
-        std::cout << "\n  Press Enter to continue...";
+        std::cout <<Color::CYAN<< "\n  Press Enter to continue..."<<Color::RESET;
         std::cin.get();
     }
     return;
@@ -767,7 +767,7 @@ void Menu::handleChoiceTransaction(int &choiceTransactionManager, bool& isRunnin
             std::string sourceId, walletId, description,categoryId;
             long long amount = 0;
             Date date;
-            std::cout << Color::MAGENTA << "  [INFO] Please enter date (YYYY-MM-DD):\n  > " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter date (DD-MM-YYYY):\n  > " << Color::RESET;
             if (!readSingleDate(date)) {
                 std::cout << Color::RED << "  [ERROR] Invalid date!!!" << Color::RESET << "\n";
                 break;
@@ -1031,12 +1031,12 @@ void Menu::handleChoiceRecurring(int &choiceRecurring, bool& isRunningRecurring)
                 std::cout << Color::RED << "  [ERROR] Invalid day of month!!!" << Color::RESET << "\n";
                 break;
             }
-            std::cout << Color::MAGENTA << "  [INFO] Please enter start date (YYYY-MM-DD): " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter start date (DD-MM-YYYY): " << Color::RESET;
             if (!readSingleDate(startDate)) {
                 std::cout << Color::RED << "  [ERROR] Invalid start date!!!" << Color::RESET << "\n";
                 break;
             }
-            std::cout << Color::MAGENTA << "  [INFO] Please enter end date (YYYY-MM-DD or '-' for none): " << Color::RESET;
+            std::cout << Color::MAGENTA << "  [INFO] Please enter end date (DD-MM-YYYY or '-' for none): " << Color::RESET;
             std::string endDateStr;
             if (!readId(endDateStr)) {
                 std::cout << Color::RED << "  [ERROR] Invalid end date!!!" << Color::RESET << "\n";
@@ -1189,12 +1189,12 @@ void Menu::handleChoiceRecurring(int &choiceRecurring, bool& isRunningRecurring)
                              dayOfMonth, readBalance, [](long long d) { return d >= 1 && d <= 31; })) break;
 
             if (askEditOrKeep("Start date", startDate.toString()) &&
-                !promptField("[INFO] Please enter start date (YYYY-MM-DD): ", "[ERROR] Invalid start date!!!",
+                !promptField("[INFO] Please enter start date (DD-MM-YYYY): ", "[ERROR] Invalid start date!!!",
                              startDate, readSingleDate, [](const Date&) { return true; })) break;
 
             if (askEditOrKeep("End date", hasEndDate ? endDate.toString() : "-")) {
                 std::string endStr;
-                if (!promptField("[INFO] Please enter end date (YYYY-MM-DD or '-' for none): ", "[ERROR] Invalid end date!!!",
+                if (!promptField("[INFO] Please enter end date (DD-MM-YYYY or '-' for none): ", "[ERROR] Invalid end date!!!",
                                  endStr, readId, [](const std::string&) { return true; })) break;
 
                 if (endStr == "-") {
@@ -1322,12 +1322,12 @@ void Menu::handleChoiceStatistics(int &choiceStats, bool& isRunningStats) {
     switch (choiceStats) {
         case 1: {
             Date startDate, endDate;
-            std::cout<<Color::YELLOW<<"  [INFO] Enter start date (YYYY-MM-DD):\n  > "<<Color::RESET;
+            std::cout<<Color::YELLOW<<"  [INFO] Enter start date (DD-MM-YYYY):\n  > "<<Color::RESET;
             if (!readSingleDate(startDate)) {
                 std::cout << Color::RED << "  [ERROR] Invalid start date!\n" << Color::RESET;
                 break;
             }
-            std::cout<<"  [INFO] Enter end date (YYYY-MM-DD):\n  > ";
+            std::cout<<"  [INFO] Enter end date (DD-MM-YYYY):\n  > ";
             if (!readSingleDate(endDate)) {
                 std::cout << Color::RED << "  [ERROR] Invalid end date!\n" << Color::RESET;
                 break;
@@ -1351,12 +1351,12 @@ void Menu::handleChoiceStatistics(int &choiceStats, bool& isRunningStats) {
         case 2:{
             showWalletVer2();
             Date startDate, endDate;
-            std::cout<< Color:: YELLOW <<"  [INFO] Enter start date (YYYY-MM-DD):\n  > "<<Color::RESET;
+            std::cout<< Color:: YELLOW <<"  [INFO] Enter start date (DD-MM-YYYY):\n  > "<<Color::RESET;
             if (!readSingleDate(startDate)) {
                 std::cout << Color::RED << "  [ERROR] Invalid start date!\n" << Color::RESET;
                 break;
             }
-            std::cout<< Color:: YELLOW <<"  [INFO] Enter end date (YYYY-MM-DD):\n  > "<<Color::RESET;
+            std::cout<< Color:: YELLOW <<"  [INFO] Enter end date (DD-MM-YYYY):\n  > "<<Color::RESET;
             if (!readSingleDate(endDate)) {
                 std::cout << Color::RED << "  [ERROR] Invalid end date!\n" << Color::RESET;
                 break;
@@ -1673,24 +1673,25 @@ static bool readBalance(long long& balance) {
 static bool readSingleDate(Date& outDate) {
     std::string line;
     if (!std::getline(std::cin, line)) return false;
+
     std::istringstream iss(line);
     std::string dateStr, extra;
     if (!(iss >> dateStr) || (iss >> extra)) {
         return false;
     }
-    if (dateStr.size() != 10 || dateStr[4] != '-' || dateStr[7] != '-') {
+    if (dateStr.size() != 10 || dateStr[2] != '-' || dateStr[5] != '-') {
         return false;
     }
     for (size_t i = 0; i < dateStr.size(); ++i) {
-        if (i == 4 || i == 7) continue;
+        if (i == 2 || i == 5) continue;
         if (!std::isdigit(static_cast<unsigned char>(dateStr[i]))) {
             return false;
         }
     }
-    int y = 0, m = 0, d = 0;
+    int d = 0, m = 0, y = 0;
     char dash1 = '\0', dash2 = '\0';
     std::istringstream dss(dateStr);
-    if (!(dss >> y >> dash1 >> m >> dash2 >> d) || dash1 != '-' || dash2 != '-') {
+    if (!(dss >> d >> dash1 >> m >> dash2 >> y) || dash1 != '-' || dash2 != '-') {
         return false;
     }
     Date tmp;
