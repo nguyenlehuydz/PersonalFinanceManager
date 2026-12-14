@@ -68,10 +68,10 @@ private:
     void showStatisticsDashboard() const;
     void runStatisticsManager();
     void handleChoiceStatistics(int &choiceStatistics, bool &isRunningStatistics);
-
+    
+    void showViewTransactionMode()const;
+    void handleViewMode();
 };
-
-
 
 #endif
 
