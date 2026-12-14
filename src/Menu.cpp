@@ -497,7 +497,7 @@ void Menu::showTransactionDashboard()const {
     // }
     std::cout << Color::YELLOW << "  NAVIGATION MENU:\n" << Color::RESET;
     std::cout << "  ----------------------------------------------------------------------------------\n";
-    std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " View (Income / Expense / All)\n";
+    std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " View Transaction\n";
     std::cout << "  " << Color::GREEN << "[2]" << Color::RESET << " Add Transaction\n";
     std::cout << "  " << Color::GREEN << "[3]" << Color::RESET << " Delete Transaction\n";
     std::cout << "  " << Color::PINK << "[0]" << Color::RESET << " Back to Dashboard\n";
@@ -530,41 +530,217 @@ void Menu::runTransactionManager() {
     return;
 }
 
+void Menu::showViewTransactionMode() const {
+    std::cout << Color::MAGENTA
+              << "  [INFO] Choose view mode:\n"
+              << Color::RESET
+              << "  " << Color::GREEN << "[1]" << Color::RESET << " Income Transactions (Filtered By Date)\n"
+              << "  " << Color::GREEN << "[2]" << Color::RESET << " Expense Transactions (Filtered By Date)\n"
+              << "  " << Color::GREEN << "[3]" << Color::RESET << " Transactions (Filtered By Date)\n"
+              << "  " << Color::GREEN << "[4]" << Color::RESET << " All Income Transactions\n"
+              << "  " << Color::GREEN << "[5]" << Color::RESET << " All Expense Transactions\n"
+              << "  " << Color::GREEN << "[6]" << Color::RESET << " All Transactions\n"
+              << "  " << Color::PINK   << "[0]" << Color::RESET << " Back to Dashboard\n";
+    std::cout << "  ----------------------------------------------------------------------------------\n";
+    std::cout << Color::BOLD << "  Enter your choice: " << Color::RESET;
+    return;
+}
+
+void Menu::handleViewMode() {
+    showViewTransactionMode();
+
+    int opt{};
+    if (!(std::cin >> opt)) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << Color::RED << "  [ERROR] Please enter a valid integer (0-6)!\n" << Color::RESET;
+        return;
+    }
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+    if (opt == 0) {
+        std::cout << Color::GREEN << "  Return to Dashboard now!!!\n" << Color::RESET;
+        return;
+    }
+
+    if (opt < 1 || opt > 6) {
+        std::cout << Color::RED << "  [ERROR] Invalid view mode! Please choose 0-6.\n" << Color::RESET;
+        return;
+    }
+
+    Date filterDate;
+    if (opt >= 1 && opt <= 3) {
+        std::cout << Color::MAGENTA << "  [INFO] Please enter date (YYYY-MM-DD): " << Color::RESET;
+        if (!readSingleDate(filterDate)) {
+            std::cout << Color::RED << "  [ERROR] Invalid date format!!!\n" << Color::RESET;
+            return;
+        }
+    }
+
+    clearScreen();
+
+    switch (opt) {
+        case 1: {
+            showHeader();
+            auto list = financeManager.getIncomeByDate(filterDate);
+            std::cout << Color::BOLD << "  INCOME TRANSACTIONS (" << filterDate.toString() << "):\n" << Color::RESET;
+            if (list.size() == 0) {
+                std::cout << "    (No income transaction on this date)\n";
+            } else {
+                std::cout << "  "
+                        << std::left  << std::setw(6)  << "STT"
+                        << std::left  << std::setw(12)  << "ID"
+                        << std::left  << std::setw(19)  << "Source"
+                        << std::left  << std::setw(14)  << "Wallet"
+                        << std::left  << std::setw(16) << "Description"
+                        << std::right << std::setw(15) << "Amount"
+                        << "\n";
+                std::cout << "  ----------------------------------------------------------------------------------\n";
+                for(int i=0;i<list.size();i++){
+                    const auto& t = list[i];  
+                    std::cout << "  "
+                            << std::left  << std::setw(6)  << ("[" + std::to_string(i + 1) + "]")
+                            << std::left  << std::setw(12)  << clipText(t.getId(),12)
+                            << std::left  << std::setw(19)  << clipText(financeManager.getIncomeSourceName(t.getSourceId()),19)
+                            << std::left  << std::setw(14)  << clipText(financeManager.getWalletName(t.getWalletId()),14)
+                            << std::left  << std::setw(15) << clipText(t.getDescription(),15)
+                            << Color::GREEN<< std::right << std::setw(16) << clipText(formatMoney(t.getAmount()),16)<<Color::RESET
+                            << "\n";
+                }
+            }
+            std::cout << "  ----------------------------------------------------------------------------------\n";
+            break;
+        }
+        case 2: {
+            showHeader();
+            auto list = financeManager.getExpenseByDate(filterDate);
+            std::cout << Color::BOLD << "  EXPENSE TRANSACTIONS (" << filterDate.toString() << "):\n" << Color::RESET;
+            if (list.size() == 0) {
+                std::cout << "    (No expense transaction on this date)\n";
+            } else{
+                    std::cout << "  "
+                    << std::left  << std::setw(6)  << "STT"
+                    << std::left  << std::setw(12)  << "ID"
+                    << std::left  << std::setw(19)  << "Category"
+                    << std::left  << std::setw(14)  << "Wallet"
+                    << std::left  << std::setw(16) << "Description"
+                    << std::right << std::setw(15) << "Amount"
+                    << "\n";
+                    std::cout << "  ----------------------------------------------------------------------------------\n";
+                    for (int i = 0; i < list.size(); i++) {
+                        const auto& t = list[i];
+                        std::cout << "  "
+                                << std::left  << std::setw(6)  << ("[" + std::to_string(i + 1) + "]")
+                                << std::left  << std::setw(12)  << clipText(t.getId(), 12)
+                                << std::left  << std::setw(19)  << clipText(financeManager.getExpenseCategoryName(t.getCategoryId()),19)
+                                << std::left  << std::setw(14)  << clipText(financeManager.getWalletName(t.getWalletId()), 14)
+                                << std::left  << std::setw(15) << clipText(t.getDescription(), 15)
+                                <<Color::CYAN<< std::right << std::setw(16) << clipText(formatMoney(t.getAmount()), 16)<<Color::RESET
+                                << "\n";
+                    }
+            }
+            std::cout << "  ----------------------------------------------------------------------------------\n";
+            break;
+        }
+        case 3: {
+            showHeaderRecurring();
+            auto list = financeManager.getTransactionByDate(filterDate);
+            std::cout << Color::BOLD << "  TRANSACTIONS (" << filterDate.toString() << "):\n" << Color::RESET;
+            if (list.size() == 0) {
+                std::cout << "    (No transaction on this date)\n";
+            } else {
+                 std::cout << "  "
+                        << std::left  << std::setw(6)  << "STT"
+                        << std::left  << std::setw(10)  << "Type"
+                        << std::left  << std::setw(13)  << "ID"
+                        << std::left  << std::setw(17)  << "Src/Ctg"
+                        << std::left  << std::setw(12)  << "Wallet"
+                        << std::left  << std::setw(18)  << "Description"
+                        << std::right << std::setw(17) << "Amount"
+                << "\n";
+                std::cout << "  ---------------------------------------------------------------------------------------------\n";
+
+                for (int i = 0; i < list.size(); i++) {
+                    const auto& r = list[i];
+                    std::string typeStr = r.type;
+                    std::string srcid = r.id;
+                    std::string srcname = r.sourceName;
+                    std::string date = r.date.toString();
+                    long long absAmount = r.amount;
+                    std::cout << "  "
+                            << std::left  << std::setw(6)  << ("[" + std::to_string(i + 1) + "]")
+                            << std::left  << std::setw(10)  << clipText(typeStr, 10)
+                            << std::left  << std::setw(13)  << clipText(srcid, 13)
+                            << std::left  << std::setw(17) << clipText(srcname, 17)
+                            << std::left  << std::setw(12)  << clipText(r.walletName, 12)
+                            << std::left  << std::setw(18)  << clipText(r.description, 18);
+                            if(typeStr=="INCOME"){
+                                std::cout<<Color::GREEN<< std::right << std::setw(17) << clipText(formatMoney(absAmount), 17)<<Color::RESET;
+                            }
+                            else  if(typeStr=="EXPENSE"){
+                                std::cout<<Color::CYAN<< std::right << std::setw(17) << clipText(formatMoney(absAmount), 17)<<Color::RESET;
+                            }
+                            std::cout<< "\n";
+                }
+                std::cout << "  ---------------------------------------------------------------------------------------------\n";
+            }
+            break;
+        }
+        case 4:
+            showHeader();
+            showIncomeTransaction();
+            std::cout << "  ----------------------------------------------------------------------------------\n";
+            break;
+        case 5:
+            showHeader();
+            showExpenseTransaction();
+            std::cout << "  ----------------------------------------------------------------------------------\n";
+            break;
+        case 6:
+            showHeaderRecurring();
+            showTransaction();
+            std::cout << "  ---------------------------------------------------------------------------------------------\n";
+            break;
+    }
+    return;
+}
+
 void Menu::handleChoiceTransaction(int &choiceTransactionManager, bool& isRunningTransactionManager) {
     std::cout << "\n";
     switch (choiceTransactionManager) {
         case 1: {
-            std::cout << Color::MAGENTA
-                      << "  [INFO] Choose view mode: \n"
-                      << "  [I] Income\n"
-                      << "  [E] Expense\n"
-                      << "  [A] All\n  > "
-                      << Color::RESET;
-            char mode{};
-            std::cin >> mode;
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            mode = static_cast<char>(std::toupper(static_cast<unsigned char>(mode)));
-            if (mode == 'I' || mode == 'E' || mode == 'A') {
-                clearScreen();
-                showHeader();
-                txViewMode = mode;
-                if (txViewMode == 'I') {
-                    showIncomeTransaction();
-                    std::cout << "  ----------------------------------------------------------------------------------\n";
-                } else if (txViewMode == 'E') {
-                    showExpenseTransaction();
-                    std::cout << "  ----------------------------------------------------------------------------------\n";
-                } else {
-                    clearScreen();
-                    showHeaderRecurring();
-                    showTransaction();
-                    std::cout << "\n\n";
-                    std::cout << "  ---------------------------------------------------------------------------------------------\n";
-                }
-            } else {
-                std::cout << Color::RED << "  [ERROR] Invalid view mode!\n" << Color::RESET;
-                std::cout << "  ----------------------------------------------------------------------------------\n";
-            }
+            // std::cout << Color::MAGENTA
+            //           << "  [INFO] Choose view mode: \n"
+            //           << "  [I] Income\n"
+            //           << "  [E] Expense\n"
+            //           << "  [A] All\n  > "
+            //           << Color::RESET;
+            // char mode{};
+            // std::cin >> mode;
+            // std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            // mode = static_cast<char>(std::toupper(static_cast<unsigned char>(mode)));
+            // if (mode == 'I' || mode == 'E' || mode == 'A') {
+            //     clearScreen();
+            //     showHeader();
+            //     txViewMode = mode;
+            //     if (txViewMode == 'I') {
+            //         showIncomeTransaction();
+            //         std::cout << "  ----------------------------------------------------------------------------------\n";
+            //     } else if (txViewMode == 'E') {
+            //         showExpenseTransaction();
+            //         std::cout << "  ----------------------------------------------------------------------------------\n";
+            //     } else {
+            //         clearScreen();
+            //         showHeaderRecurring();
+            //         showTransaction();
+            //         std::cout << "\n\n";
+            //         std::cout << "  ---------------------------------------------------------------------------------------------\n";
+            //     }
+            // } else {
+            //     std::cout << Color::RED << "  [ERROR] Invalid view mode!\n" << Color::RESET;
+            //     std::cout << "  ----------------------------------------------------------------------------------\n";
+            // }
+            handleViewMode();
             break;
         }
         case 2: {
