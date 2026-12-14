@@ -303,7 +303,7 @@ void Menu::handleChoiceWallet(int &choiceWalletManager, bool &isRunningWalletMan
         }
         case 2:{
             std::cout << Color::MAGENTA << "  [INFO] Wallet will be updated for the entered ID." << Color::RESET << "\n";
-            std::string name,id;
+            std::string id;
             std::cout << Color::MAGENTA << "  [INFO] Please enter your wallet's id: " << Color::RESET;
             if(!readId(id)){
                 std::cout << Color::RED << "  [ERROR] Invalid ID!!!" << Color::RESET << "\n";
@@ -334,7 +334,7 @@ void Menu::handleChoiceWallet(int &choiceWalletManager, bool &isRunningWalletMan
                 !promptField("[INFO] Please enter balance: ", "[ERROR] Invalid balance!!!",
                              amount, readBalance, [](long long v) { return v > 0; })) break;
 
-            if(financeManager.editWallet(id,name,amount))std::cout << Color::MAGENTA << "  SAVED!!! " << Color::RESET << "\n";
+            if(financeManager.editWallet(id,walletname,amount))std::cout << Color::MAGENTA << "  SAVED!!! " << Color::RESET << "\n";
             else std::cout << Color::RED << "  [ERROR] Id was not found!!!" << Color::RESET << "\n";
             break;
         }
@@ -1281,7 +1281,7 @@ void Menu::showStatisticsDashboard() const {
      std::cout << Color::YELLOW << "  NAVIGATION MENU:\n" << Color::RESET;
     std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " Time-based Statistics (From Date A to Date B)\n";
     std::cout << "  " << Color::GREEN << "[2]" << Color::RESET << " Time & Wallet-based Statistics\n";
-    std::cout << "  " << Color::GREEN << "[3]" << Color::RESET << " Annual Income/Expense Overview\n";
+    std::cout << "  " << Color::GREEN << "[3]" << Color::RESET << " Annual Transaction Overview\n";
     std::cout << "  " << Color::GREEN << "[4]" << Color::RESET << " Annual Income Breakdown (by Source)\n";
     std::cout << "  " << Color::GREEN << "[5]" << Color::RESET << " Annual Expense Breakdown (by Category)\n";
     std::cout << "  " << Color::PINK   << "[0]" << Color::RESET << " Back to Dashboard\n";
@@ -1321,13 +1321,16 @@ void Menu::handleChoiceStatistics(int &choiceStats, bool& isRunningStats) {
     std::cout << "\n";
     switch (choiceStats) {
         case 1: {
+            clearScreen();
+            showHeader();
+            std::cout<<Color::BOLD<<"       Time-based Statistics: \n\n"<<Color::RESET;
             Date startDate, endDate;
             std::cout<<Color::YELLOW<<"  [INFO] Enter start date (DD-MM-YYYY):\n  > "<<Color::RESET;
             if (!readSingleDate(startDate)) {
                 std::cout << Color::RED << "  [ERROR] Invalid start date!\n" << Color::RESET;
                 break;
             }
-            std::cout<<"  [INFO] Enter end date (DD-MM-YYYY):\n  > ";
+            std::cout<<Color::YELLOW<<"  [INFO] Enter end date (DD-MM-YYYY):\n  > "<<Color::RESET;
             if (!readSingleDate(endDate)) {
                 std::cout << Color::RED << "  [ERROR] Invalid end date!\n" << Color::RESET;
                 break;
@@ -1341,15 +1344,18 @@ void Menu::handleChoiceStatistics(int &choiceStats, bool& isRunningStats) {
             std::cout << "\n  ----------------------------------------------------------------------------------\n";
             std::cout << "  Period        : " << startDate << " -> " << endDate << "\n";
             std::cout << "  ----------------------------------------------------------------------------------\n";
-            std::cout << "  Total Income  : " << std::right << std::setw(62) << clipText(formatMoney(totalIncome),20)  << " VND\n";
-            std::cout << "  Total Expense : " << std::right << std::setw(62) << clipText(formatMoney(totalExpense), 20) << " VND\n";
+            std::cout << "  Total Income  : " <<Color::GREEN<< std::right << std::setw(62) << clipText(formatMoney(totalIncome),20)  << " VND\n"<<Color::RESET;
+            std::cout << "  Total Expense : " <<Color::CYAN<< std::right << std::setw(62) << clipText(formatMoney(totalExpense), 20) << " VND\n"<<Color::RESET;
             std::cout << "  ----------------------------------------------------------------------------------\n";
-            std::cout << "  Net Balance   : " << std::right << std::setw(62) << clipText(formatMoney(netBalance), 20)  << " VND\n";
+            std::cout << "  Net Balance   : " <<Color::BOLD<< std::right << std::setw(62) << clipText(formatMoney(netBalance), 20)  << " VND\n"<<Color::RESET;
             std::cout << "  ----------------------------------------------------------------------------------\n";
             break;
         }
         case 2:{
-            showWalletVer2();
+            clearScreen();
+            showHeader();
+            std::cout<<Color::BOLD<<"       Time and Wallet-based Statistics: \n\n"<<Color::RESET;
+            showWalletVer3();
             Date startDate, endDate;
             std::cout<< Color:: YELLOW <<"  [INFO] Enter start date (DD-MM-YYYY):\n  > "<<Color::RESET;
             if (!readSingleDate(startDate)) {
@@ -1383,9 +1389,9 @@ void Menu::handleChoiceStatistics(int &choiceStats, bool& isRunningStats) {
             std::cout << "  ----------------------------------------------------------------------------------\n";
             std::cout << "  "
                     << std::left  << std::setw(6)  << "STT"
-                    << std::left  << std::setw(12) << "Date"
-                    << std::left  << std::setw(9)  << "Type"
-                    << std::left  << std::setw(29) << "Description"
+                    << std::left  << std::setw(18) << "Date"
+                    << std::left  << std::setw(12)  << "Type"
+                    << std::left  << std::setw(20) << "Description"
                     << std::right << std::setw(26) << "Amount"
                     << "\n";
             std::cout << "  ----------------------------------------------------------------------------------\n";
@@ -1397,32 +1403,35 @@ void Menu::handleChoiceStatistics(int &choiceStats, bool& isRunningStats) {
                     auto tmp = in[i];
                     std::cout << "  "
                             << std::left  << std::setw(6)  << ("[" + std::to_string(++cnt) + "]")
-                            << std::left  << std::setw(12) << clipText(tmp.getDate().toString(), 12)
-                            << std::left  << std::setw(9)  << "INCOME"
-                            << std::left  << std::setw(29) << clipText(tmp.getDescription(), 29)
-                            << std::right << std::setw(26) << clipText(formatMoney(tmp.getAmount()), 20)
+                            << std::left  << std::setw(18) << clipText(tmp.getDate().toString(), 18)
+                            << std::left  << std::setw(12)  << "INCOME"
+                            << std::left  << std::setw(20) << clipText(tmp.getDescription(), 20)
+                            <<Color::GREEN<< std::right << std::setw(26) << clipText(formatMoney(tmp.getAmount()), 23)<<Color::RESET
                             << "\n";
                 }
                 for (int i = 0; i < ex.size(); i++) {
                     auto tmp = ex[i];
                     std::cout << "  "
                             << std::left  << std::setw(6)  << ("[" + std::to_string(++cnt) + "]")
-                            << std::left  << std::setw(12) << clipText(tmp.getDate().toString(), 12)
-                            << std::left  << std::setw(9)  << "EXPENSE"
-                            << std::left  << std::setw(29) << clipText(tmp.getDescription(), 29)
-                            << std::right << std::setw(26) << clipText(formatMoney(tmp.getAmount()), 20)
+                            << std::left  << std::setw(18) << clipText(tmp.getDate().toString(), 18)
+                            << std::left  << std::setw(12)  << "EXPENSE"
+                            << std::left  << std::setw(20) << clipText(tmp.getDescription(), 20)
+                            <<Color::CYAN<< std::right << std::setw(26) << clipText(formatMoney(tmp.getAmount()), 23)<<Color::RESET
                             << "\n";
                 }
             }
             std::cout << "  ----------------------------------------------------------------------------------\n";
-            std::cout << "  Total Income  : " << std::right << std::setw(62) << clipText(formatMoney(totalIncome), 20)  << " VND\n";
-            std::cout << "  Total Expense : " << std::right << std::setw(62) << clipText(formatMoney(totalExpense), 20) << " VND\n";
+            std::cout << "  Total Income  : " <<Color::GREEN<< std::right << std::setw(62) << clipText(formatMoney(totalIncome),20)  << " VND\n"<<Color::RESET;
+            std::cout << "  Total Expense : " <<Color::CYAN<< std::right << std::setw(62) << clipText(formatMoney(totalExpense), 20) << " VND\n"<<Color::RESET;
             std::cout << "  ----------------------------------------------------------------------------------\n";
-            std::cout << "  Net Balance   : " << std::right << std::setw(62) << clipText(formatMoney(netBalance), 20)   << " VND\n";
+            std::cout << "  Net Balance   : " <<Color::BOLD<< std::right << std::setw(62) << clipText(formatMoney(netBalance), 20)  << " VND\n"<<Color::RESET;
             std::cout << "  ----------------------------------------------------------------------------------\n";
             break;
         }
         case 3:{
+            clearScreen();
+            showHeader();
+            std::cout<<Color::BOLD<<"       Annual Transaction Overview \n"<<Color::RESET;
             showAvailableYears();
             if (financeManager.getYears().size() == 0) {
                 std::cout << Color::RED
@@ -1441,23 +1450,26 @@ void Menu::handleChoiceStatistics(int &choiceStats, bool& isRunningStats) {
             std::cout << "  "
                     << std::left  << std::setw(16) << "Year"
                     << std::right << std::setw(20) << "Total Income"
-                    << std::right << std::setw(20) << "Total Expense"
-                    << std::right << std::setw(20) << "Net Balance"
+                    << std::right << std::setw(23) << "Total Expense"
+                    << std::right << std::setw(23) << "Net Balance"
                     << "\n";
-            std::cout << "  ----------------------------------------------------------------------------\n";
+            std::cout << "  ----------------------------------------------------------------------------------\n";
             for (size_t i = 0; i < result.size(); i++) {
                 const auto& y = result[i];
                 std::cout << "  "
                         << std::left  << std::setw(16) << clipText(std::to_string(y.year), 16)
-                        << std::right << std::setw(20) << clipText(formatMoney(y.totalIncome), 20)
-                        << std::right << std::setw(20) << clipText(formatMoney(y.totalExpense), 20)
-                        << std::right << std::setw(20) << clipText(formatMoney(y.netBalance), 20)
+                        <<Color::GREEN<< std::right << std::setw(20) << clipText(formatMoney(y.totalIncome), 20)<<Color::RESET
+                        <<Color::CYAN<< std::right << std::setw(23) << clipText(formatMoney(y.totalExpense), 20)<<Color::RESET
+                        <<Color::BOLD<< std::right << std::setw(23) << clipText(formatMoney(y.netBalance), 22)<<Color::RESET
                         << "\n";
             }
-            std::cout << "  ----------------------------------------------------------------------------\n";
+            std::cout << "  ----------------------------------------------------------------------------------\n";
             break;
         }
         case 4:{
+            clearScreen();
+            showHeader();
+            std::cout<<Color::BOLD<<"       Annual Income Breakdown \n"<<Color::RESET;
             showAvailableYears();
             if (financeManager.getYears().size() == 0) {
                 std::cout << Color::RED
@@ -1476,27 +1488,30 @@ void Menu::handleChoiceStatistics(int &choiceStats, bool& isRunningStats) {
             std::cout << "\n  INCOME BREAKDOWN :\n";
            std::cout << "  "
                     << std::left  << std::setw(7)  << "STT"
-                    << std::left  << std::setw(9)  << "ID"
-                    << std::left  << std::setw(40) << "Income Source"
-                    << std::right << std::setw(20) << "Amount"
+                    << std::left  << std::setw(11)  << "ID"
+                    << std::left  << std::setw(44) << "Income Source"
+                    << std::right << std::setw(20) << "Amount (VND)"
                     << "\n";
-            std::cout << "  ----------------------------------------------------------------------------\n";
+            std::cout << "  ----------------------------------------------------------------------------------\n";
             long long cnt = 0;
             for (size_t i = 0; i < res.size(); i++) {
                 const auto& s = res[i];
                 std::cout << "  "
                         << std::left  << std::setw(7)  << ("[" + std::to_string(++cnt) + "]")
-                        << std::left  << std::setw(9)  << clipText(s.sourceID, 9)
-                        << std::left  << std::setw(40) << clipText(s.sourceName, 40)
-                        << std::right << std::setw(20) << clipText(formatMoney(s.totalAmount), 20)
+                        << std::left  << std::setw(11)  << clipText(s.sourceID, 11)
+                        << std::left  << std::setw(44) << clipText(s.sourceName, 44)
+                        <<Color::GREEN<< std::right << std::setw(20) << clipText(formatMoney(s.totalAmount), 20)<<Color::RESET
                         << "\n";
             }
-            std::cout << "  ----------------------------------------------------------------------------\n";
-            std::cout << "    Total Income  : " << std::right << std::setw(54) << clipText(formatMoney(totalincome), 20) << " VND\n";
-            std::cout << "  ----------------------------------------------------------------------------\n";
+            std::cout << "  ----------------------------------------------------------------------------------\n";
+            std::cout << "    Total Income  : " << Color::GREEN<<std::right << std::setw(60) << clipText(formatMoney(totalincome), 20) << " VND\n"<<Color::RESET;
+            std::cout << "  ----------------------------------------------------------------------------------\n";
             break;
         }
         case 5:{
+            clearScreen();
+            showHeader();
+            std::cout<<Color::BOLD<<"       Annual Expense Breakdown \n"<<Color::RESET;
             showAvailableYears();
             if (financeManager.getYears().size() == 0) {
                 std::cout << Color::RED
@@ -1515,25 +1530,25 @@ void Menu::handleChoiceStatistics(int &choiceStats, bool& isRunningStats) {
             std::cout << "\n  EXPENSE BREAKDOWN :\n";
             std::cout << "  "
                     << std::left  << std::setw(7)  << "STT"
-                    << std::left  << std::setw(9)  << "ID"
-                    << std::left  << std::setw(40) << "Expense Category"
-                    << std::right << std::setw(20) << "Amount"
+                    << std::left  << std::setw(11)  << "ID"
+                    << std::left  << std::setw(44) << "Expense Category"
+                    << std::right << std::setw(20) << "Amount (VND)"
                     << "\n";
-            std::cout << "  ----------------------------------------------------------------------------\n";
+            std::cout << "  ----------------------------------------------------------------------------------\n";
             long long cnt = 0;
             for (size_t i = 0; i < ans.size(); i++) {
                 const auto& s = ans[i];
                 std::cout << "  "
                         << std::left  << std::setw(7)  << ("[" + std::to_string(cnt + 1) + "]")
-                        << std::left  << std::setw(9)  << clipText(s.categoryID, 9)
-                        << std::left  << std::setw(40) << clipText(s.categoryName, 40)
-                        << std::right << std::setw(20) << clipText(formatMoney(s.totalAmount), 20)
+                        << std::left  << std::setw(11)  << clipText(s.categoryID, 11)
+                        << std::left  << std::setw(44) << clipText(s.categoryName, 44)
+                        <<Color::CYAN<< std::right << std::setw(20) << clipText(formatMoney(s.totalAmount), 20)<<Color::RESET
                         << "\n";
                 cnt++;
             }
-            std::cout << "  ----------------------------------------------------------------------------\n";
-            std::cout << "    Total Expense  : " << std::right << std::setw(53) << clipText(formatMoney(totalexpense), 20) << " VND\n";
-            std::cout << "  ----------------------------------------------------------------------------\n";
+            std::cout << "  ----------------------------------------------------------------------------------\n";
+            std::cout << "    Total Expense  : " << Color::CYAN<<std::right << std::setw(59) << clipText(formatMoney(totalexpense), 20) << " VND\n"<<Color::RESET;
+            std::cout << "  ----------------------------------------------------------------------------------\n";
             break;
         }
         case 0:{
@@ -1550,7 +1565,6 @@ void Menu::handleChoiceStatistics(int &choiceStats, bool& isRunningStats) {
 
 void Menu::showAvailableYears() const {
     DynamicArray<int> availYears = financeManager.getYears();
-    std::cout << "  ----------------------------------------------------------------------------------\n";
     std::cout << "  Available Years (with transactions) : ";
 
     if (availYears.size() == 0) {
