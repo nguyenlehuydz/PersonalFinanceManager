@@ -6,6 +6,15 @@ const DynamicArray<RecurringTransaction> &FinanceManager::getRecurringTransactio
     return recur;
 }
 
+const RecurringTransaction* FinanceManager::findRecurringTransaction(const std::string &id) const {
+    for (int i = 0; i < recur.size(); i++) {
+        if (recur[i].getId() == id) {
+            return &recur[i];
+        }
+    }
+    return nullptr;
+}
+
 bool FinanceManager::addRecurringTransaction(RecurringType type, const std::string &sourceId, long long amount, 
                                              const std::string &walletId, const std::string &description, const Date &startDate,
                                              bool hasEndDate, const Date &endDate, int dayOfMonth) {
@@ -22,6 +31,32 @@ bool FinanceManager::deleteRecurringTransaction(const std::string &id) {
     for (int i = 0; i < recur.size(); i++) {
         if (recur[i].getId() == id) {
             recur.remove(i);
+            saveData();
+            return true;
+        }
+    }
+    return false;
+}
+
+bool FinanceManager::editRecurringTransaction(const std::string &id, RecurringType type, const std::string &sourceId, long long amount, 
+                                    const std::string &walletId, const std::string &description, const Date &st, bool hasEndDate, 
+                                    const Date &ed, int day) {
+    if (amount <= 0 || day < 1 || day > 31 || description.empty()) return false;
+    if (hasEndDate && ed < st) return false;
+    if (findWallet(walletId) == nullptr) return false;
+    if (type == RecurringType::INCOME && findIncomeSource(sourceId) == nullptr) return false;
+    if (type == RecurringType::EXPENSE && findExpenseCategory(sourceId) == nullptr) return false;
+    for (int i = 0; i < recur.size(); i++) {
+        if (recur[i].getId() == id) {
+            recur[i].setType(type);
+            recur[i].setSourceOrCategoryId(sourceId);
+            recur[i].setAmount(amount);
+            recur[i].setWalletId(walletId);
+            recur[i].setDescription(description);
+            recur[i].setStartDate(st);
+            recur[i].setHasEndDate(hasEndDate);
+            recur[i].setEndDate(ed);
+            recur[i].setDayOfMonth(day);
             saveData();
             return true;
         }
@@ -101,3 +136,4 @@ int FinanceManager::checkAndProcessRecurring(const Date &curDate) {
     }
     return cnt;
 }
+

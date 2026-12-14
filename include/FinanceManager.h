@@ -27,6 +27,18 @@ struct YearSummary {
     long long netBalance;
 };
 
+struct TransactionRecord {
+    std::string id;
+    Date date;
+    std::string type;
+    std::string sourceId;
+    std::string sourceName;
+    std::string walletId;
+    std::string walletName;
+    long long amount;
+    std::string description;
+};
+
 class FinanceManager {
     private:
         DynamicArray<Wallet> wallets;
@@ -77,6 +89,12 @@ class FinanceManager {
         bool deleteExpenseCategory(const std::string &id);
         std::string getExpenseCategoryName(const std::string &id) const;
 
+        // Combined Transactions
+        DynamicArray<TransactionRecord> getAllTransactions() const;
+        DynamicArray<TransactionRecord> getTransactionByDate(const Date &d) const;
+        DynamicArray<Income> getIncomeByDate(const Date &d) const;
+        DynamicArray<Expense> getExpenseByDate(const Date &d) const;
+
         // Incomes  
         const DynamicArray<Income> &getIncomes() const;
         bool addIncome(const Date &date, const std::string &sourceId, long long amount, const std::string &walletId, const std::string &description, const std::string &customId = "");
@@ -89,10 +107,14 @@ class FinanceManager {
 
         // Recurring Management
         const DynamicArray<RecurringTransaction> &getRecurringTransactions() const;
+        const RecurringTransaction* findRecurringTransaction(const std::string &id) const;
         bool addRecurringTransaction(RecurringType type, const std::string &sourceId, long long amount, 
                                              const std::string &walletId, const std::string &description, const Date &startDate,
                                              bool hasEndDate, const Date &endDate, int dayOfMonth);
         bool deleteRecurringTransaction(const std::string &id);
+        bool editRecurringTransaction(const std::string &id, RecurringType type, const std::string &sourceId, long long amount, 
+                                    const std::string &walletId, const std::string &description, const Date &st, bool hasEndDate, 
+                                    const Date &ed, int day);
         int checkAndProcessRecurring(const Date &curDate);
 
         // Balance Calculations
