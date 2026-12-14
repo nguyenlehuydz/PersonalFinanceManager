@@ -43,6 +43,7 @@ void Menu::showIncomeSourceDashboard()const{
     showHeader();
     showIncomeSource();
     std::cout << "  ----------------------------------------------------------------------------------\n";
+    std::cout << Color::YELLOW << "  NAVIGATION MENU:\n" << Color::RESET;
     std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " Add Income Source\n";
     std::cout << "  " << Color::GREEN << "[2]" << Color::RESET << " Edit Income Source\n";
     std::cout << "  " << Color::GREEN << "[3]" << Color::RESET << " Delete Income Source\n";
@@ -166,6 +167,7 @@ void Menu::showExpenseCategoryDashboard()const{
     showHeader();
     showExpenseCategory();
     std::cout << "  ----------------------------------------------------------------------------------\n";
+    std::cout << Color::YELLOW << "  NAVIGATION MENU:\n" << Color::RESET;
     std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " Add Expense Category\n";
     std::cout << "  " << Color::GREEN << "[2]" << Color::RESET << " Edit Expense Category\n";
     std::cout << "  " << Color::GREEN << "[3]" << Color::RESET << " Delete Expense Category\n";
@@ -265,7 +267,7 @@ void Menu::showMasterManagementDashboard()const {
     showHeader();
     std::cout << Color::BOLD << "  MASTER MANAGEMENT: \n" << Color::RESET;
     std::cout << "  ----------------------------------------------------------------------------------\n";
-    std::cout << Color::YELLOW << "  MENU:\n" << Color::RESET;
+    std::cout << Color::YELLOW << "  NAVIGATION MENU:\n" << Color::RESET;
     std::cout << "  " << Color::GREEN << "[1]" << Color::RESET << " Wallet Management\n";
     std::cout << "  " << Color::GREEN << "[2]" << Color::RESET << " Income Source Management\n";
     std::cout << "  " << Color::GREEN << "[3]" << Color::RESET << " Expense Category Management\n";
