@@ -440,10 +440,10 @@ void Menu::showTransaction() const {
           << std::left  << std::setw(6)  << "STT"
           << std::left  << std::setw(10)  << "Type"
           << std::left  << std::setw(10)  << "ID"
-          << std::left  << std::setw(13)  << "Src/Ctg"
+          << std::left  << std::setw(14)  << "Src/Ctg"
           << std::left  << std::setw(10)  << "Wallet"
           << std::left  << std::setw(13)  << "Date"
-          << std::left  << std::setw(16)  << "Description"
+          << std::left  << std::setw(15)  << "Description"
           << std::right << std::setw(15) << "Amount"
           
           << "\n";
@@ -460,10 +460,10 @@ void Menu::showTransaction() const {
                     << std::left  << std::setw(6)  << ("[" + std::to_string(i + 1) + "]")
                     << std::left  << std::setw(10)  << clipText(typeStr, 10)
                     << std::left  << std::setw(10)  << clipText(srcid, 10)
-                    << std::left  << std::setw(13) << clipText(srcname, 13)
+                    << std::left  << std::setw(14) << clipText(srcname, 13)
                     << std::left  << std::setw(10)  << clipText(r.walletName, 10)
                     << std::left  << std::setw(13) << clipText(date, 13)
-                    << std::left  << std::setw(16)  << clipText(r.description, 16);
+                    << std::left  << std::setw(15)  << clipText(r.description, 15);
                     if(typeStr=="INCOME"){
                         std::cout<<Color::GREEN<< std::right << std::setw(15) << clipText(formatMoney(absAmount), 15)<<Color::RESET;
                     }
@@ -746,7 +746,7 @@ void Menu::showRecurringTransaction() const {
                     << std::left  << std::setw(5)  << ("[" + std::to_string(i + 1) + "]")
                     << std::left  << std::setw(8)  << clipText(typeStr, 8)
                     << std::left  << std::setw(9)  << clipText(srcid, 9)
-                    << std::left  << std::setw(12) << clipText(srcname, 12)
+                    << std::left  << std::setw(12) << clipText(srcname, 11)
                     << std::left  << std::setw(9)  << clipText(financeManager.getWalletName(r.getWalletId()), 9)
                     << std::left  << std::setw(5)  << clipText(changeDayToString(r.getDayOfMonth()),5)
                     << std::left  << std::setw(12) << clipText(startStr, 12)
