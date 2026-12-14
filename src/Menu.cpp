@@ -193,7 +193,7 @@ void Menu::showWalletVer2() const {
                 << std::left  << std::setw(6)  << "STT"
                 << std::left  << std::setw(10) << "ID"
                 << std::left  << std::setw(22) << "Wallet Name"
-                << std::right << std::setw(44) << "Initial Balance"
+                << std::right << std::setw(44) << "Initial Balance (VND)"
                 << "\n";
         std::cout << "  ----------------------------------------------------------------------------------\n";
 
@@ -222,7 +222,7 @@ void Menu::showWalletVer3() const {
                 << std::left  << std::setw(6)  << "STT"
                 << std::left  << std::setw(10) << "ID"
                 << std::left  << std::setw(22) << "Wallet Name"
-                << std::right << std::setw(44) << "Balance"
+                << std::right << std::setw(44) << "Balance (VND)"
                 << "\n";
         std::cout << "  ----------------------------------------------------------------------------------\n";
 
@@ -304,23 +304,37 @@ void Menu::handleChoiceWallet(int &choiceWalletManager, bool &isRunningWalletMan
         case 2:{
             std::cout << Color::MAGENTA << "  [INFO] Wallet will be updated for the entered ID." << Color::RESET << "\n";
             std::string name,id;
-            long long balance;
             std::cout << Color::MAGENTA << "  [INFO] Please enter your wallet's id: " << Color::RESET;
             if(!readId(id)){
                 std::cout << Color::RED << "  [ERROR] Invalid ID!!!" << Color::RESET << "\n";
                 break;
             }
-            std::cout << Color::MAGENTA << "  [INFO] Please enter your wallet's name: " << Color::RESET;
-            if(!readName(name)){
-                std::cout << Color::RED << "  [ERROR] Invalid name!!!" << Color::RESET << "\n";
+            // std::cout << Color::MAGENTA << "  [INFO] Please enter your wallet's name: " << Color::RESET;
+            // if(!readName(name)){
+            //     std::cout << Color::RED << "  [ERROR] Invalid name!!!" << Color::RESET << "\n";
+            //     break;
+            // }
+            // std::cout << Color::MAGENTA << "  [INFO] Please enter your wallet's balance: " << Color::RESET;
+            // if(!readBalance(balance)||balance<=0){
+            //     std::cout << Color::RED << "  [ERROR] Invalid balance!!!" << Color::RESET << "\n";
+            //     break;
+            // }
+            auto tmp=financeManager.findWallet(id);
+            if(tmp==nullptr){
+                std::cout << Color::RED << "  [ERROR] Invalid ID!!!" << Color::RESET << "\n";
                 break;
-            }
-            std::cout << Color::MAGENTA << "  [INFO] Please enter your wallet's balance: " << Color::RESET;
-            if(!readBalance(balance)||balance<=0){
-                std::cout << Color::RED << "  [ERROR] Invalid balance!!!" << Color::RESET << "\n";
-                break;
-            }
-            if(financeManager.editWallet(id,name,balance))std::cout << Color::MAGENTA << " SAVED!!! " << Color::RESET << "\n";
+            }     
+            long long amount       =  tmp->getInitialBalance();
+            std::string walletname = tmp->getName();
+            if (askEditOrKeep("Wallet's name", walletname) &&
+                !promptField("[INFO] Please enter name: ", "[ERROR] Invalid name!!!",
+                             walletname, readName, [](const std::string&) { return true; })) break;
+
+            if (askEditOrKeep("Initial Balance", formatMoney(amount)) &&
+                !promptField("[INFO] Please enter balance: ", "[ERROR] Invalid balance!!!",
+                             amount, readBalance, [](long long v) { return v > 0; })) break;
+
+            if(financeManager.editWallet(id,name,amount))std::cout << Color::MAGENTA << " SAVED!!! " << Color::RESET << "\n";
             else std::cout << Color::RED << "  [ERROR] Id was not found!!!" << Color::RESET << "\n";
             break;
         }
@@ -941,12 +955,12 @@ void Menu::handleChoiceRecurring(int &choiceRecurring, bool& isRunningRecurring)
                       << Color::RESET;
             std::string id;
             if (!readId(id)) {
-                std::cout << Color::MAGENTA << "  [ERROR] Invalid ID!!!" << Color::RESET << "\n";
+                std::cout << Color::RED << "  [ERROR] Invalid ID!!!" << Color::RESET << "\n";
                 break;
             }
             auto tmp=financeManager.findRecurringTransaction(id);
             if(tmp==nullptr){
-                std::cout << Color::MAGENTA << "  [ERROR] Invalid ID!!!" << Color::RESET << "\n";
+                std::cout << Color::RED << "  [ERROR] Invalid ID!!!" << Color::RESET << "\n";
                 break;
             }
             RecurringType rType  = tmp->getType();
