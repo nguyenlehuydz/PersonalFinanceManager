@@ -98,3 +98,28 @@ DynamicArray<TransactionRecord> FinanceManager::getAllTransactions() const {
     }
     return res;
 }
+
+DynamicArray<TransactionRecord> FinanceManager::getTransactionByDate(const Date &d) const {
+    DynamicArray<TransactionRecord> all = getAllTransactions();
+    DynamicArray<TransactionRecord> res;
+    for (int i = 0; i < all.size(); i++) {
+        if (all[i].date == d) res.push(all[i]);
+    }
+    return res;
+}
+
+DynamicArray<Income> FinanceManager::getIncomeByDate(const Date &d) const {
+    DynamicArray<Income> res;
+    for (int i = 0; i < incomes.size(); i++) {
+        if (incomes[i].getDate() == d) res.push(incomes[i]);
+    }
+    return res;
+}
+
+DynamicArray<Expense> FinanceManager::getExpenseByDate(const Date &d) const {
+    DynamicArray<Expense> res;
+    for (int i = 0; i < expenses.size(); i++) {
+        if (expenses[i].getDate() == d) res.push(expenses[i]);
+    }
+    return res;
+}
