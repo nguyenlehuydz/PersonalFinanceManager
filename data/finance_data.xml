@@ -217,22 +217,6 @@
       <description>Sell</description>
     </Income>
     <Income>
-      <id>INC0013</id>
-      <date>15-06-2026</date>
-      <sourceId>IS07</sourceId>
-      <amount>3000000</amount>
-      <walletId>W2</walletId>
-      <description>Interest [Rec:REC0008:2026-06]</description>
-    </Income>
-    <Income>
-      <id>INC0014</id>
-      <date>15-07-2026</date>
-      <sourceId>IS07</sourceId>
-      <amount>3000000</amount>
-      <walletId>W2</walletId>
-      <description>Interest [Rec:REC0008:2026-07]</description>
-    </Income>
-    <Income>
       <id>INC0015</id>
       <date>15-08-2026</date>
       <sourceId>IS07</sourceId>
@@ -271,6 +255,46 @@
       <amount>3000000</amount>
       <walletId>W2</walletId>
       <description>Interest [Rec:REC0008:2026-12]</description>
+    </Income>
+    <Income>
+      <id>INC0020</id>
+      <date>03-12-2026</date>
+      <sourceId>IS04</sourceId>
+      <amount>2500000</amount>
+      <walletId>W6</walletId>
+      <description>Project</description>
+    </Income>
+    <Income>
+      <id>INC0021</id>
+      <date>07-12-2026</date>
+      <sourceId>IS03</sourceId>
+      <amount>1200000</amount>
+      <walletId>W1</walletId>
+      <description>Freelance UI</description>
+    </Income>
+    <Income>
+      <id>INC0022</id>
+      <date>10-12-2026</date>
+      <sourceId>IS05</sourceId>
+      <amount>3000000</amount>
+      <walletId>W6</walletId>
+      <description>Tutoring</description>
+    </Income>
+    <Income>
+      <id>INC0023</id>
+      <date>14-12-2026</date>
+      <sourceId>IS08</sourceId>
+      <amount>650000</amount>
+      <walletId>W5</walletId>
+      <description>Sold keyboard</description>
+    </Income>
+    <Income>
+      <id>INC0024</id>
+      <date>16-12-2026</date>
+      <sourceId>IS04</sourceId>
+      <amount>1500000</amount>
+      <walletId>W2</walletId>
+      <description>Contest Prize</description>
     </Income>
   </Incomes>
   <Expenses>
@@ -323,46 +347,6 @@
       <description>Room charge [Rec:REC0003:2026-11]</description>
     </Expense>
     <Expense>
-      <id>EXP0007</id>
-      <date>01-06-2026</date>
-      <categoryId>EC07</categoryId>
-      <amount>100000</amount>
-      <walletId>W7</walletId>
-      <description>Tonic [Rec:REC0004:2026-06]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0008</id>
-      <date>01-07-2026</date>
-      <categoryId>EC07</categoryId>
-      <amount>100000</amount>
-      <walletId>W7</walletId>
-      <description>Tonic [Rec:REC0004:2026-07]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0009</id>
-      <date>01-08-2026</date>
-      <categoryId>EC07</categoryId>
-      <amount>100000</amount>
-      <walletId>W7</walletId>
-      <description>Tonic [Rec:REC0004:2026-08]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0010</id>
-      <date>01-09-2026</date>
-      <categoryId>EC07</categoryId>
-      <amount>100000</amount>
-      <walletId>W7</walletId>
-      <description>Tonic [Rec:REC0004:2026-09]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0011</id>
-      <date>01-10-2026</date>
-      <categoryId>EC07</categoryId>
-      <amount>100000</amount>
-      <walletId>W7</walletId>
-      <description>Tonic [Rec:REC0004:2026-10]</description>
-    </Expense>
-    <Expense>
       <id>EXP0012</id>
       <date>01-11-2026</date>
       <categoryId>EC07</categoryId>
@@ -377,110 +361,6 @@
       <amount>100000</amount>
       <walletId>W7</walletId>
       <description>Tonic [Rec:REC0004:2026-12]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0014</id>
-      <date>05-12-2025</date>
-      <categoryId>EC06</categoryId>
-      <amount>50000</amount>
-      <walletId>W5</walletId>
-      <description>SSM [Rec:REC0005:2025-12]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0015</id>
-      <date>05-01-2026</date>
-      <categoryId>EC06</categoryId>
-      <amount>50000</amount>
-      <walletId>W5</walletId>
-      <description>SSM [Rec:REC0005:2026-01]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0016</id>
-      <date>05-02-2026</date>
-      <categoryId>EC06</categoryId>
-      <amount>50000</amount>
-      <walletId>W5</walletId>
-      <description>SSM [Rec:REC0005:2026-02]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0017</id>
-      <date>05-03-2026</date>
-      <categoryId>EC06</categoryId>
-      <amount>50000</amount>
-      <walletId>W5</walletId>
-      <description>SSM [Rec:REC0005:2026-03]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0018</id>
-      <date>05-04-2026</date>
-      <categoryId>EC06</categoryId>
-      <amount>50000</amount>
-      <walletId>W5</walletId>
-      <description>SSM [Rec:REC0005:2026-04]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0019</id>
-      <date>05-05-2026</date>
-      <categoryId>EC06</categoryId>
-      <amount>50000</amount>
-      <walletId>W5</walletId>
-      <description>SSM [Rec:REC0005:2026-05]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0020</id>
-      <date>05-06-2026</date>
-      <categoryId>EC06</categoryId>
-      <amount>50000</amount>
-      <walletId>W5</walletId>
-      <description>SSM [Rec:REC0005:2026-06]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0021</id>
-      <date>05-07-2026</date>
-      <categoryId>EC06</categoryId>
-      <amount>50000</amount>
-      <walletId>W5</walletId>
-      <description>SSM [Rec:REC0005:2026-07]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0022</id>
-      <date>05-08-2026</date>
-      <categoryId>EC06</categoryId>
-      <amount>50000</amount>
-      <walletId>W5</walletId>
-      <description>SSM [Rec:REC0005:2026-08]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0023</id>
-      <date>05-09-2026</date>
-      <categoryId>EC06</categoryId>
-      <amount>50000</amount>
-      <walletId>W5</walletId>
-      <description>SSM [Rec:REC0005:2026-09]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0024</id>
-      <date>05-10-2026</date>
-      <categoryId>EC06</categoryId>
-      <amount>50000</amount>
-      <walletId>W5</walletId>
-      <description>SSM [Rec:REC0005:2026-10]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0025</id>
-      <date>05-11-2026</date>
-      <categoryId>EC06</categoryId>
-      <amount>50000</amount>
-      <walletId>W5</walletId>
-      <description>SSM [Rec:REC0005:2026-11]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0026</id>
-      <date>05-12-2026</date>
-      <categoryId>EC06</categoryId>
-      <amount>50000</amount>
-      <walletId>W5</walletId>
-      <description>SSM [Rec:REC0005:2026-12]</description>
     </Expense>
     <Expense>
       <id>EXP0027</id>
@@ -505,46 +385,6 @@
       <amount>500000</amount>
       <walletId>W2</walletId>
       <description>Clothing</description>
-    </Expense>
-    <Expense>
-      <id>EXP0030</id>
-      <date>27-04-2026</date>
-      <categoryId>EC01</categoryId>
-      <amount>3000000</amount>
-      <walletId>W2</walletId>
-      <description>Monthly [Rec:REC0006:2026-04]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0031</id>
-      <date>27-05-2026</date>
-      <categoryId>EC01</categoryId>
-      <amount>3000000</amount>
-      <walletId>W2</walletId>
-      <description>Monthly [Rec:REC0006:2026-05]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0032</id>
-      <date>27-06-2026</date>
-      <categoryId>EC01</categoryId>
-      <amount>3000000</amount>
-      <walletId>W2</walletId>
-      <description>Monthly [Rec:REC0006:2026-06]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0033</id>
-      <date>27-07-2026</date>
-      <categoryId>EC01</categoryId>
-      <amount>3000000</amount>
-      <walletId>W2</walletId>
-      <description>Monthly [Rec:REC0006:2026-07]</description>
-    </Expense>
-    <Expense>
-      <id>EXP0034</id>
-      <date>27-08-2026</date>
-      <categoryId>EC01</categoryId>
-      <amount>3000000</amount>
-      <walletId>W2</walletId>
-      <description>Monthly [Rec:REC0006:2026-08]</description>
     </Expense>
     <Expense>
       <id>EXP0035</id>
@@ -572,19 +412,59 @@
     </Expense>
     <Expense>
       <id>EXP0038</id>
-      <date>05-11-2026</date>
+      <date>05-12-2026</date>
       <categoryId>EC06</categoryId>
-      <amount>1000</amount>
-      <walletId>W7</walletId>
-      <description>SSM [Rec:REC0007:2026-11]</description>
+      <amount>50000</amount>
+      <walletId>W5</walletId>
+      <description>SSM</description>
     </Expense>
     <Expense>
       <id>EXP0039</id>
-      <date>05-12-2026</date>
+      <date>04-12-2026</date>
+      <categoryId>EC02</categoryId>
+      <amount>120000</amount>
+      <walletId>W2</walletId>
+      <description>Fuel</description>
+    </Expense>
+    <Expense>
+      <id>EXP0040</id>
+      <date>06-12-2026</date>
+      <categoryId>EC01</categoryId>
+      <amount>180000</amount>
+      <walletId>W2</walletId>
+      <description>Grocery</description>
+    </Expense>
+    <Expense>
+      <id>EXP0041</id>
+      <date>08-09-2026</date>
       <categoryId>EC06</categoryId>
-      <amount>1000</amount>
+      <amount>240000</amount>
       <walletId>W7</walletId>
-      <description>SSM [Rec:REC0007:2026-12]</description>
+      <description>Cinema</description>
+    </Expense>
+    <Expense>
+      <id>EXP0042</id>
+      <date>11-12-2026</date>
+      <categoryId>EC04</categoryId>
+      <amount>1000000</amount>
+      <walletId>W2</walletId>
+      <description>Books</description>
+    </Expense>
+    <Expense>
+      <id>EXP0043</id>
+      <date>13-04-2026</date>
+      <categoryId>EC06</categoryId>
+      <amount>100000</amount>
+      <walletId>W2</walletId>
+      <description>Spotify</description>
+    </Expense>
+    <Expense>
+      <id>EXP0044</id>
+      <date>05-11-2026</date>
+      <categoryId>EC08</categoryId>
+      <amount>2000000</amount>
+      <walletId>W2</walletId>
+      <description>Mom&apos;birthday</description>
     </Expense>
   </Expenses>
   <RecurringTransactions>
@@ -631,9 +511,9 @@
       <amount>100000</amount>
       <walletId>W7</walletId>
       <description>Tonic</description>
-      <startDate>01-06-2026</startDate>
-      <hasEndDate>0</hasEndDate>
-      <endDate>17-12-2026</endDate>
+      <startDate>01-11-2026</startDate>
+      <hasEndDate>1</hasEndDate>
+      <endDate>01-04-2027</endDate>
       <dayOfMonth>1</dayOfMonth>
     </RecurringTransaction>
     <RecurringTransaction>
@@ -643,22 +523,10 @@
       <amount>3000000</amount>
       <walletId>W2</walletId>
       <description>Monthly</description>
-      <startDate>01-04-2026</startDate>
+      <startDate>01-09-2026</startDate>
       <hasEndDate>0</hasEndDate>
       <endDate>17-12-2026</endDate>
       <dayOfMonth>27</dayOfMonth>
-    </RecurringTransaction>
-    <RecurringTransaction>
-      <id>REC0007</id>
-      <type>EXPENSE</type>
-      <sourceOrCategoryId>EC06</sourceOrCategoryId>
-      <amount>1000</amount>
-      <walletId>W7</walletId>
-      <description>SSM</description>
-      <startDate>01-11-2026</startDate>
-      <hasEndDate>0</hasEndDate>
-      <endDate>17-12-2026</endDate>
-      <dayOfMonth>5</dayOfMonth>
     </RecurringTransaction>
     <RecurringTransaction>
       <id>REC0008</id>
@@ -667,7 +535,7 @@
       <amount>3000000</amount>
       <walletId>W2</walletId>
       <description>Interest</description>
-      <startDate>01-06-2026</startDate>
+      <startDate>01-08-2026</startDate>
       <hasEndDate>0</hasEndDate>
       <endDate>17-12-2026</endDate>
       <dayOfMonth>15</dayOfMonth>
