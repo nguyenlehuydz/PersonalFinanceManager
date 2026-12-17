@@ -278,6 +278,11 @@ void Menu::showWalletDashboard()const {
 
 void Menu::handleChoiceWallet(int &choiceWalletManager, bool &isRunningWalletManager) {
     std::cout << "\n";
+    auto tmpwallets= financeManager.getWallets();
+    bool ExitsorNot=true;
+    if (tmpwallets.size() == 0) {
+        ExitsorNot=false;
+    }
     switch (choiceWalletManager) {
         case 1:{
             std::string name,id;
@@ -287,14 +292,18 @@ void Menu::handleChoiceWallet(int &choiceWalletManager, bool &isRunningWalletMan
                 std::cout << Color::RED << "  [ERROR] Invalid ID!!!" << Color::RESET << "\n";
                 break;
             }
+            if(financeManager.findWallet(id)!=nullptr){
+                std::cout << Color::RED << "  [ERROR] ID already existed!!!\n" << Color::RESET;
+                break;
+            }
             std::cout << Color::MAGENTA << "  [INFO] Please enter your wallet's name: " << Color::RESET ;
             if(!readName(name)){
                 std::cout << Color::RED << "  [ERROR] Invalid name!!!" << Color::RESET << "\n";
                 break;
             }
             std::cout << Color::MAGENTA << "  [INFO] Please enter your wallet's balance: " << Color::RESET ;
-            if(!readBalance(balance)||balance<=0){
-                std::cout << Color::MAGENTA << "  [ERROR] Invalid balance!!!" << Color::RESET << "\n";
+            if(!readBalance(balance)||balance<0){
+                std::cout << Color::RED << "  [ERROR] Invalid balance!!!" << Color::RESET << "\n";
                 break;
             }
             if(financeManager.addWallet(id,name,balance))std::cout << Color::MAGENTA << "  SAVED!!! " << Color::RESET << "\n";
@@ -302,6 +311,10 @@ void Menu::handleChoiceWallet(int &choiceWalletManager, bool &isRunningWalletMan
             break;
         }
         case 2:{
+            if(!ExitsorNot){
+                std::cout <<Color::RED<< "  [ERROR] No wallet is added!!!\n"<<Color::RESET;
+                break;
+            }
             std::cout << Color::MAGENTA << "  [INFO] Wallet will be updated for the entered ID." << Color::RESET << "\n";
             std::string id;
             std::cout << Color::MAGENTA << "  [INFO] Please enter your wallet's id: " << Color::RESET;
@@ -321,7 +334,7 @@ void Menu::handleChoiceWallet(int &choiceWalletManager, bool &isRunningWalletMan
             // }
             auto tmp=financeManager.findWallet(id);
             if(tmp==nullptr){
-                std::cout << Color::RED << "  [ERROR] Invalid ID!!!" << Color::RESET << "\n";
+                std::cout << Color::RED << "  [ERROR] ID does not exist!!!" << Color::RESET << "\n";
                 break;
             }     
             long long amount       =  tmp->getInitialBalance();
@@ -339,6 +352,10 @@ void Menu::handleChoiceWallet(int &choiceWalletManager, bool &isRunningWalletMan
             break;
         }
         case 3:{
+            if(!ExitsorNot){
+                std::cout <<Color::RED<< "  [ERROR] No wallet is added!!!\n"<<Color::RESET;
+                break;
+            }
             std::cout << Color::MAGENTA << "  [INFO] Wallet will be deleted for the entered ID." << Color::RESET << "\n";
             std::cout << Color::MAGENTA << "  [INFO] Please enter your wallet's id: " << Color::RESET;
             std::string id;
@@ -772,10 +789,15 @@ void Menu::handleChoiceTransaction(int &choiceTransactionManager, bool& isRunnin
                 std::cout << Color::RED << "  [ERROR] Invalid date!!!" << Color::RESET << "\n";
                 break;
             }
+
             if (type == 'I'){
                 std::cout << Color::MAGENTA << "  [INFO] Please enter source ID: \n  > " << Color::RESET;
                 if (!readId(sourceId)) {
                     std::cout << Color::RED << "  [ERROR] Invalid source ID!!!" << Color::RESET << "\n";
+                    break;
+                }
+                if(financeManager.findIncomeSource(sourceId)==nullptr){
+                    std::cout << Color::RED << "  [ERROR] ID does not existed!!!\n" << Color::RESET;
                     break;
                 }
             }
@@ -785,10 +807,18 @@ void Menu::handleChoiceTransaction(int &choiceTransactionManager, bool& isRunnin
                     std::cout << Color::RED << "  [ERROR] Invalid category ID!!!" << Color::RESET << "\n";
                     break;
                 }
+                if(financeManager.findExpenseCategory(categoryId)==nullptr){
+                    std::cout << Color::RED << "  [ERROR] ID does not existed!!!\n" << Color::RESET;
+                    break;
+                }
             }
             std::cout << Color::MAGENTA << "  [INFO] Please enter wallet ID: \n  > " << Color::RESET;
             if (!readId(walletId)) {
                 std::cout << Color::RED << "  [ERROR] Invalid wallet ID!!!" << Color::RESET << "\n";
+                break;
+            }
+            if(financeManager.findWallet(walletId)==nullptr){
+                std::cout << Color::RED << "  [ERROR] ID does not existed!!!\n" << Color::RESET;
                 break;
             }
             std::cout << Color::MAGENTA << "  [INFO] Please enter amount: \n  > " << Color::RESET;
@@ -1008,6 +1038,10 @@ void Menu::handleChoiceRecurring(int &choiceRecurring, bool& isRunningRecurring)
                     std::cout << Color::RED << "  [ERROR] Invalid ID!!!" << Color::RESET << "\n";
                     break;
                 }
+                if(financeManager.findIncomeSource(sourceId)==nullptr){
+                    std::cout << Color::RED << "  [ERROR] ID does not existed!!!\n" << Color::RESET;
+                    break;
+                }
             }
             if (typeChar == 'E') {
                 std::cout << Color::MAGENTA << "  [INFO] Please enter category ID: " << Color::RESET;
@@ -1015,10 +1049,18 @@ void Menu::handleChoiceRecurring(int &choiceRecurring, bool& isRunningRecurring)
                     std::cout << Color::RED << "  [ERROR] Invalid ID!!!" << Color::RESET << "\n";
                     break;
                 }
+                if(financeManager.findExpenseCategory(sourceId)==nullptr){
+                    std::cout << Color::RED << "  [ERROR] ID does not existed!!!\n" << Color::RESET;
+                    break;
+                }
             }
             std::cout << Color::MAGENTA << "  [INFO] Please enter wallet ID: " << Color::RESET;
             if (!readId(walletId)) {
                 std::cout << Color::RED << "  [ERROR] Invalid wallet ID!!!" << Color::RESET << "\n";
+                break;
+            }
+            if(financeManager.findWallet(walletId)==nullptr){
+                std::cout << Color::RED << "  [ERROR] ID does not existed!!!\n" << Color::RESET;
                 break;
             }
             std::cout << Color::MAGENTA << "  [INFO] Please enter amount: " << Color::RESET;
