@@ -63,7 +63,10 @@ void Menu::handleChoiceIncomeSource(int &choiceIncomeSource, bool &isRunningInco
                 std::cout << Color::RED << "  [ERROR] Invalid ID!!!\n" << Color::RESET;
                 break;
             }
-
+            if(financeManager.findIncomeSource(id)!=nullptr){
+                std::cout << Color::RED << "  [ERROR] ID already existed!!!\n" << Color::RESET;
+                break;
+            }
             std::cout << Color::MAGENTA << "  [INFO] Please enter your income source's name: " << Color::RESET;
             if (!readName(name)) {
                 std::cout << Color::RED << "  [ERROR] Invalid name!!!\n" << Color::RESET;
@@ -74,6 +77,11 @@ void Menu::handleChoiceIncomeSource(int &choiceIncomeSource, bool &isRunningInco
             break;
         }
         case 2:{
+            auto tmpincomesource = financeManager.getIncomeSources();
+            if (tmpincomesource.size() == 0) {
+                std::cout <<Color::RED<< "  [ERROR] No income source is added!!!\n"<<Color::RESET;
+                break;
+            }
             std::cout << Color::MAGENTA << "  [INFO] Income source will be updated for the entered ID." << Color::RESET << "\n";
             std::string id, name;
             std::cout << Color::MAGENTA << "  [INFO] Please enter your income source's id: " << Color::RESET;
@@ -81,7 +89,10 @@ void Menu::handleChoiceIncomeSource(int &choiceIncomeSource, bool &isRunningInco
                 std::cout << Color::RED << "  [ERROR] Invalid ID!!!\n" << Color::RESET;
                 break;
             }
-
+            if(financeManager.findIncomeSource(id)==nullptr){
+                std::cout << Color::RED << "  [ERROR] ID does not existed!!!\n" << Color::RESET;
+                break;
+            }
             std::cout << Color::MAGENTA << "  [INFO] Please enter your income source's name: " << Color::RESET;
             if (!readName(name)) {
                 std::cout << Color::RED << "  [ERROR] Invalid name!!!\n" << Color::RESET;
@@ -92,6 +103,11 @@ void Menu::handleChoiceIncomeSource(int &choiceIncomeSource, bool &isRunningInco
             break;
         }
         case 3:{
+            auto tmpincomesource = financeManager.getIncomeSources();
+            if (tmpincomesource.size() == 0) {
+                std::cout <<Color::RED<< "  [ERROR] No income source is added!!!\n"<<Color::RESET;
+                break;
+            }
             std::cout << Color::MAGENTA << "  [INFO] Income source will be deleted for the entered ID." << Color::RESET << "\n";
             std::cout << Color::MAGENTA << "  [INFO] Please enter your income source's id: " << Color::RESET;
             std::string id;
@@ -187,6 +203,10 @@ void Menu::handleChoiceExpenseCategory(int &choiceExpenseCategory, bool &isRunni
                 std::cout << Color::RED << "  [ERROR] Invalid ID!!!\n" << Color::RESET;
                 break;
             }
+            if(financeManager.findExpenseCategory(id)!=nullptr){
+                std::cout << Color::RED << "  [ERROR] ID already existed!!!\n" << Color::RESET;
+                break;
+            }
             std::cout << Color::MAGENTA << "  [INFO] Please enter your expense category's name: " << Color::RESET;
             if (!readName(name)) {
                 std::cout << Color::RED << "  [ERROR] Invalid name!!!\n" << Color::RESET;
@@ -197,6 +217,11 @@ void Menu::handleChoiceExpenseCategory(int &choiceExpenseCategory, bool &isRunni
             break;
         }
         case 2:{
+            auto tmpexpensecategory = financeManager.getExpenseCategories();
+            if (tmpexpensecategory.size() == 0) {
+                std::cout <<Color::RED<< "  [ERROR] No expense category is added!!!\n"<<Color::RESET;
+                break;
+            }
             std::cout << Color::MAGENTA << "  [INFO] Expense category will be updated for the entered ID." << Color::RESET << "\n";
             std::string id, name;
             std::cout << Color::MAGENTA << "  [INFO] Please enter your expense category's id: " << Color::RESET;
@@ -204,7 +229,10 @@ void Menu::handleChoiceExpenseCategory(int &choiceExpenseCategory, bool &isRunni
                 std::cout << Color::RED << "  [ERROR] Invalid ID!!!\n" << Color::RESET;
                 break;
             }
-
+            if(financeManager.findExpenseCategory(id)==nullptr){
+                std::cout << Color::RED << "  [ERROR] ID does not existed!!!\n" << Color::RESET;
+                break;
+            }
             std::cout << Color::MAGENTA << "  [INFO] Please enter your expense category's name: " << Color::RESET;
             if (!readName(name)) {
                 std::cout << Color::RED << "  [ERROR] Invalid name!!!\n" << Color::RESET;
@@ -215,6 +243,11 @@ void Menu::handleChoiceExpenseCategory(int &choiceExpenseCategory, bool &isRunni
             break;
         }
         case 3:{
+            auto tmpexpensecategory = financeManager.getExpenseCategories();
+            if (tmpexpensecategory.size() == 0) {
+                std::cout <<Color::RED<< "  [ERROR] No expense category is added!!!\n"<<Color::RESET;
+                break;
+            }
             std::cout << Color::MAGENTA << "  [INFO] Expense category will be deleted for the entered ID." << Color::RESET<<"\n";
             std::cout << Color::MAGENTA << "  [INFO] Please enter your expense category's id: " << Color::RESET;
             std::string id;

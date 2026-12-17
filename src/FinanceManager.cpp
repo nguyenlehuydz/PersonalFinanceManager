@@ -7,37 +7,67 @@ FinanceManager::FinanceManager(const std::string &dataFilePath, bool useXML):
     nextExpenseID(1), nextRecurID(1) {}
 
 void FinanceManager::synchNextID() {
-    for (int i = 0; i < incomes.size(); i++) {
-        std::string id = incomes[i].getId();
-        if (id.size() > 2 && id[0] == 'I' && id[1] == 'N' && id[2] == 'C') {
-            try {
-                int num = std::stoi(id.substr(3));
-                if (num >= nextIncomeID) nextIncomeID = num + 1;
-            }
-            catch(...) {}
+    auto parsePositiveInt = [](const std::string &s, int &out) {
+        if (s.empty()) {
+            return false;
         }
+        for (size_t i = 0; i < s.size(); i++) {
+            if (s[i] < '0' || s[i] > '9') {
+                return false;
+            }
+        }
+        try {
+            int val = std::stoi(s);
+            if (val > 0) {
+                out = val;
+                return true;
+            }
+        }
+        catch (...) {}
+        return false;
+    };
+
+    auto updateFromId = [&](const std::string &id, const std::string &prefix, int &nextVal) {
+        if (id.size() > prefix.size() && id.compare(0, prefix.size(), prefix) == 0) {
+            int num{};
+            if (parsePositiveInt(id.substr(prefix.size()), num) && num >= nextVal) {
+                nextVal = num + 1;
+            }
+        }
+    };
+
+    auto updateRecurFromDesc = [&](const std::string &desc) {
+        const std::string marker = "[Rec:REC";
+        size_t pos = desc.find(marker);
+        while (pos != std::string::npos) {
+            size_t numStart = pos + marker.size();
+            size_t colonPos = desc.find(':', numStart);
+            if (colonPos != std::string::npos && colonPos > numStart) {
+                int num{};
+                if (parsePositiveInt(desc.substr(numStart, colonPos - numStart), num) && num >= nextRecurID) {
+                    nextRecurID = num + 1;
+                }
+            }
+            pos = desc.find(marker, numStart);
+        }
+    };
+
+    nextIncomeID = 1;
+    nextExpenseID = 1;
+    nextRecurID = 1;
+
+    for (int i = 0; i < incomes.size(); i++) {
+        updateFromId(incomes[i].getId(), "INC", nextIncomeID);
+        updateRecurFromDesc(incomes[i].getDescription());
     }
 
     for (int i = 0; i < expenses.size(); i++) {
-        std::string id = expenses[i].getId();
-        if (id.size() > 2 && id[0] == 'E' && id[1] == 'X' && id[2] == 'P') {
-            try {
-                int num = std::stoi(id.substr(3));
-                if (num >= nextExpenseID) nextExpenseID = num + 1;
-            }
-            catch(...) {}
-        }
+        updateFromId(expenses[i].getId(), "EXP", nextExpenseID);
+        updateRecurFromDesc(expenses[i].getDescription());
     }
 
     for (int i = 0; i < recur.size(); i++) {
-        std::string id = recur[i].getId();
-        if (id.size() > 2 && id[0] == 'R' && id[1] == 'E' && id[2] == 'C') {
-            try {
-                int num = std::stoi(id.substr(3));
-                if (num >= nextRecurID) nextRecurID = num + 1;
-            }
-            catch(...) {}
-        }
+        updateFromId(recur[i].getId(), "REC", nextRecurID);
     }
 }
 
