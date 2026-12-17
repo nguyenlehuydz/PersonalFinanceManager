@@ -216,6 +216,62 @@
       <walletId>W2</walletId>
       <description>Sell</description>
     </Income>
+    <Income>
+      <id>INC0013</id>
+      <date>15-06-2026</date>
+      <sourceId>IS07</sourceId>
+      <amount>3000000</amount>
+      <walletId>W2</walletId>
+      <description>Interest [Rec:REC0008:2026-06]</description>
+    </Income>
+    <Income>
+      <id>INC0014</id>
+      <date>15-07-2026</date>
+      <sourceId>IS07</sourceId>
+      <amount>3000000</amount>
+      <walletId>W2</walletId>
+      <description>Interest [Rec:REC0008:2026-07]</description>
+    </Income>
+    <Income>
+      <id>INC0015</id>
+      <date>15-08-2026</date>
+      <sourceId>IS07</sourceId>
+      <amount>3000000</amount>
+      <walletId>W2</walletId>
+      <description>Interest [Rec:REC0008:2026-08]</description>
+    </Income>
+    <Income>
+      <id>INC0016</id>
+      <date>15-09-2026</date>
+      <sourceId>IS07</sourceId>
+      <amount>3000000</amount>
+      <walletId>W2</walletId>
+      <description>Interest [Rec:REC0008:2026-09]</description>
+    </Income>
+    <Income>
+      <id>INC0017</id>
+      <date>15-10-2026</date>
+      <sourceId>IS07</sourceId>
+      <amount>3000000</amount>
+      <walletId>W2</walletId>
+      <description>Interest [Rec:REC0008:2026-10]</description>
+    </Income>
+    <Income>
+      <id>INC0018</id>
+      <date>15-11-2026</date>
+      <sourceId>IS07</sourceId>
+      <amount>3000000</amount>
+      <walletId>W2</walletId>
+      <description>Interest [Rec:REC0008:2026-11]</description>
+    </Income>
+    <Income>
+      <id>INC0019</id>
+      <date>15-12-2026</date>
+      <sourceId>IS07</sourceId>
+      <amount>3000000</amount>
+      <walletId>W2</walletId>
+      <description>Interest [Rec:REC0008:2026-12]</description>
+    </Income>
   </Incomes>
   <Expenses>
     <Expense>
@@ -514,6 +570,22 @@
       <walletId>W2</walletId>
       <description>Monthly [Rec:REC0006:2026-11]</description>
     </Expense>
+    <Expense>
+      <id>EXP0038</id>
+      <date>05-11-2026</date>
+      <categoryId>EC06</categoryId>
+      <amount>1000</amount>
+      <walletId>W7</walletId>
+      <description>SSM [Rec:REC0007:2026-11]</description>
+    </Expense>
+    <Expense>
+      <id>EXP0039</id>
+      <date>05-12-2026</date>
+      <categoryId>EC06</categoryId>
+      <amount>1000</amount>
+      <walletId>W7</walletId>
+      <description>SSM [Rec:REC0007:2026-12]</description>
+    </Expense>
   </Expenses>
   <RecurringTransactions>
     <RecurringTransaction>
@@ -565,18 +637,6 @@
       <dayOfMonth>1</dayOfMonth>
     </RecurringTransaction>
     <RecurringTransaction>
-      <id>REC0005</id>
-      <type>EXPENSE</type>
-      <sourceOrCategoryId>EC06</sourceOrCategoryId>
-      <amount>50000</amount>
-      <walletId>W5</walletId>
-      <description>SSM</description>
-      <startDate>11-11-2025</startDate>
-      <hasEndDate>0</hasEndDate>
-      <endDate>17-12-2026</endDate>
-      <dayOfMonth>5</dayOfMonth>
-    </RecurringTransaction>
-    <RecurringTransaction>
       <id>REC0006</id>
       <type>EXPENSE</type>
       <sourceOrCategoryId>EC01</sourceOrCategoryId>
@@ -587,6 +647,30 @@
       <hasEndDate>0</hasEndDate>
       <endDate>17-12-2026</endDate>
       <dayOfMonth>27</dayOfMonth>
+    </RecurringTransaction>
+    <RecurringTransaction>
+      <id>REC0007</id>
+      <type>EXPENSE</type>
+      <sourceOrCategoryId>EC06</sourceOrCategoryId>
+      <amount>1000</amount>
+      <walletId>W7</walletId>
+      <description>SSM</description>
+      <startDate>01-11-2026</startDate>
+      <hasEndDate>0</hasEndDate>
+      <endDate>17-12-2026</endDate>
+      <dayOfMonth>5</dayOfMonth>
+    </RecurringTransaction>
+    <RecurringTransaction>
+      <id>REC0008</id>
+      <type>INCOME</type>
+      <sourceOrCategoryId>IS07</sourceOrCategoryId>
+      <amount>3000000</amount>
+      <walletId>W2</walletId>
+      <description>Interest</description>
+      <startDate>01-06-2026</startDate>
+      <hasEndDate>0</hasEndDate>
+      <endDate>17-12-2026</endDate>
+      <dayOfMonth>15</dayOfMonth>
     </RecurringTransaction>
   </RecurringTransactions>
 </FinanceData>
